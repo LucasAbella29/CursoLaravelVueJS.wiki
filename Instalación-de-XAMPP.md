@@ -1,3 +1,12 @@
+# Contenido
+1. [Descripción](#descripción)
+2. [Requisitos](#requisitos)
+3. [Instalación](#instalación)
+    * [Windows](#windows)
+    * [Linux](#linux)
+
+***
+
 ## Descripción
 [XAMPP](https://www.apachefriends.org/es/index.html) es conjunto de herramientas disponibles para desarrollos web. Esta compuesto por un servidor Apache, una base de datos MySQL (por lo general MariaDB), un interprete de PHP (dependiendo de la version de XAMPP es la version de PHP que posee) y por ultimo un interprete de Perl. La combinación de siglas de estos componentes le dan su nombre. La primer sigla corresponde a su disponibilidad dentro de cualquiera de las plataformas populares (Windows, Linux o Mac OSX). El objetivo de este paquete de herramientas es evitar los multiples pasos de instalación que requerirían todos estos componentes por separado.
 
