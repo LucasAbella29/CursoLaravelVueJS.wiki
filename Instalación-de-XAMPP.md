@@ -4,6 +4,7 @@
 3. [Instalación](#instalación)
     * [Windows](#windows)
     * [Linux](#linux)
+    * [MacOSX](#macosx)
 
 ***
 
