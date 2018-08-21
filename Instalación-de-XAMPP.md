@@ -108,4 +108,36 @@ sudo /opt/lampp/lampp stop #Detiene los servicios.
 sudo /opt/lampp/lampp restart #Reinicia los servicios.
 ```
 
+### MacOSX
+
+1. Descargar el [instalador para OSX](https://www.apachefriends.org/xampp-files/7.1.20/xampp-osx-7.1.20-0-installer.dmg).
+
+2. Iniciar el archivo descargado. Esto montara una unidad virtual que ejecutara una carpeta.
+
+![](https://imacify.com/wp-content/uploads/2015/06/XAMPP_and_Software.png)
+
+3. Al hacer doble click al archivo, nos abre el instalador.
+
+![](https://imacify.com/wp-content/uploads/2015/06/Setup_and_XAMPP1.png)
+
+4. Al pulsar en siguiente, nos muestra la pantalla de selección de componentes a instalar (hay que seleccionar ambos componentes).
+
+![](https://imacify.com/wp-content/uploads/2015/06/Setup_and_XAMPP2.png)
+
+5. En la pantalla siguiente, nos indicara que XAMPP sera instalado dentro de la carpeta de aplicaciones.
+
+![](https://imacify.com/wp-content/uploads/2015/06/Setup_and_XAMPP3.png)
+
+6. Dentro de la pantalla de confirmación, se puede desmarcar la casilla que nos llevara a un sitio web para darnos mas información sobre Bitnami.
+
+![](https://imacify.com/wp-content/uploads/2015/06/Setup_and_XAMPP4.png)
+
+7. Una vez finalizada la instalación, nos permitirá iniciar en panel de control de XAMPP.
+
+![](https://imacify.com/wp-content/uploads/2015/06/Setup_and_XAMPP5.png)
+
+8. Dentro del panel de control, en la segunda pestaña, encontraremos lo necesario para iniciar y detener los servicios de XAMPP.
+
+![](https://imacify.com/wp-content/uploads/2015/06/XAMPP_5_6_3-0_and_XAMPP2.png)
+
 Nota: Para saber sobre como utilizar el panel de control de XAMPP vaya a la pagina correspondiente dentro de esta guía.
