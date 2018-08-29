@@ -1,6 +1,9 @@
+> Basado en [W3School](https://www.w3schools.com/pHP/)
+
 ## Contenido
-[Introducción Rápida a PHP](#introduccion-rapida-a-php)
-[Sintaxis](#sintaxis)
+1. [Introducción Rápida a PHP](#introduccion-rapida-a-php)
+2. [Sintaxis](#sintaxis)
+3. [Variables](#variables)
 
 # Introducción Rápida a PHP
 
@@ -19,7 +22,7 @@ Los scripts de PHP se ejecutan en el servidor.
 * El código PHP se ejecutan en el servidor, y el resultado se devuelve al navegador como HTML plano
 * Los archivos PHP tienen extensión ".php"
 
-## Lo que puede hacer con PHP
+## Lo que se puede hacer con PHP
 * PHP puede generar páginas con contenidos dinámicos
 * PHP puede crear, abrir, leer, escribir, borrar y cerrar archivos en el servidor
 * PHP puede recopilar datos de formularios
@@ -29,3 +32,205 @@ Los scripts de PHP se ejecutan en el servidor.
 * PHP puede cifrar los datos
 
 # Sintaxis
+
+Un script PHP se puede colocar en cualquier parte del documento.
+
+Un script PHP comienza con `<?php` Y termina con `?>`
+
+```
+<?php
+// PHP code goes here
+?>
+```
+
+La extensión de archivo por defecto para archivos PHP es ".php".
+
+Un archivo PHP normalmente contiene etiquetas HTML, y un código de programación PHP.
+
+A continuación, tenemos un ejemplo de un archivo PHP simple, con un script PHP que utiliza una función integrada en PHP "echo" para generar el texto "Hello World!" como salida en una página web:
+
+**Ejemplo**
+```
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>My first PHP page</h1>
+
+<?php
+echo "Hello World!";
+?>
+
+</body>
+</html>
+```
+
+## Los comentarios en PHP
+
+Un comentario en el código PHP es una línea que no se ejecuta como parte del programa. Su único propósito es ser leído por alguien que está accediendo al código.
+
+```
+<?php
+// This is a single-line comment
+
+# This is also a single-line comment
+
+/*
+This is a multiple-lines comment block
+that spans over multiple
+lines
+*/
+
+// You can also use comments to leave out parts of a code line
+$x = 5 /* + 15 */ + 5;
+echo $x;
+?>
+```
+
+## PHP Sensibilidad a mayúsculas
+
+En PHP, todas las palabras clave (por ejemplo, `if`, `else`, `while`, `for`, etc.), clases, funciones, y funciones definidos por el usuario no distinguen entre mayúsculas y minúsculas.
+
+# Variables
+
+En PHP, una variable comienza con el signo $, seguido del nombre de la variable.
+
+Cuando se asigna un valor a una variable de texto, poner comillas alrededor del valor.
+
+A diferencia de otros lenguajes de programación, PHP tiene ningún mandato para declarar una variable. Se creó el primer momento en que se asigna un valor a la misma.
+
+```
+<?php
+$txt = "Hello world!";
+$x = 5;
+$y = 10.5;
+?>
+```
+Una variable puede tener un nombre corto (como X e Y) o un nombre más descriptivo (edad, carname, total_volume).
+
+## Reglas para las variables de PHP
+
+* Una variable comienza con el signo $, seguido del nombre de la variable
+* Un nombre de variable debe comenzar con una letra o el carácter de subrayado
+* Un nombre de variable no puede comenzar con un número
+* Un nombre de variable sólo puede contener caracteres y guiones alfanuméricos (AZ, 0-9 y \_)
+* Los nombres de variables entre mayúsculas y minúsculas (`$edad` y `$EDAD` son dos variables diferentes)
+
+## Mostrar variables
+
+```
+<?php
+$txt = "W3Schools.com";
+echo "I love $txt!";
+?>
+```
+
+```
+<?php
+$x = 5;
+$y = 4;
+echo $x + $y;
+?>
+```
+
+### PHP es un lenguaje débilmente tipeado
+
+En los ejemplos anteriores, no teníamos que decirle a PHP de qué tipo de datos son las variables. PHP convierte automáticamente la variable para el tipo de datos correcto, en función de su valor.
+
+## Alcance de las variables
+
+En PHP, las variables se pueden declarar en cualquier parte del código. El alcance de una variable es la parte de la secuencia de código, donde se puede hacer referencia / usar la variable. PHP tiene tres ámbitos variables diferentes:
+* local
+* global
+* estático
+
+Una variable declarada fuera de una función tiene un alcance global y sólo se puede acceder fuera de una función:
+```
+<?php
+$x = 5; // global scope
+
+function myTest() {
+    // using x inside this function will generate an error
+    echo "<p>Variable x inside function is: $x</p>";
+}
+myTest();
+
+echo "<p>Variable x outside function is: $x</p>";
+?>
+```
+Una variable declarada dentro de una función tiene un alcance local y sólo se puede acceder dentro de esa función:
+```
+<?php
+function myTest() {
+    $x = 5; // local scope
+    echo "<p>Variable x inside function is: $x</p>";
+}
+myTest();
+
+// using x outside the function will generate an error
+echo "<p>Variable x outside function is: $x</p>";
+?>
+```
+>Puede tener variables locales con el mismo nombre en diferentes funciones, ya que las variables locales sólo son reconocidos por la función en la que se declaran.
+
+La palabra clave `global` se utiliza para acceder a una variable global dentro de una función. Para ello, se utiliza la palabra clave `global` antes de las variables (dentro de la función):
+
+```
+<?php
+$x = 5;
+$y = 10;
+
+function myTest() {
+    global $x, $y;
+    $y = $x + $y;
+}
+
+myTest();
+echo $y; // outputs 15
+?>
+```
+PHP también almacena todas las variables globales en una matriz llamada `$GLOBALS[Índice]`. El índice contiene el nombre de la variable. Esta matriz también se puede acceder desde dentro de las funciones y se puede utilizar para actualizar las variables globales directamente.
+
+El ejemplo anterior se puede reescribir como esto:
+```
+<?php
+$x = 5;
+$y = 10;
+
+function myTest() {
+    $GLOBALS['y'] = $GLOBALS['x'] + $GLOBALS['y'];
+}
+
+myTest();
+echo $y; // outputs 15
+?>
+```
+Normalmente, cuando se ha completado/ejecutado una función, todas sus variables se eliminan. Sin embargo, a veces queremos que una variable local no se elimine. Lo necesitamos para un trabajo más.
+
+Para ello, utilice la palabra clave `static` cuando se declara la variable:
+```
+<?php
+function myTest() {
+    static $x = 0;
+    echo $x;
+    $x++;
+}
+
+myTest();
+myTest();
+myTest();
+?>
+```
+**Nota**: La variable sigue siendo local a la función.
+
+## Tipos de datos
+PHP soporta los siguientes tipos de datos:
+
+* String
+* Integer
+* Float
+* Boolean
+* Array
+* Object
+* NULL
+* Resource
