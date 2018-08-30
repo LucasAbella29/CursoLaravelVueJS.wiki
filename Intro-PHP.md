@@ -7,6 +7,7 @@
 4. [Constantes](#constantes)
 5. [Condicionales](#condicionales)
 6. [Ciclos](#ciclos)
+7. [Funciones](#funciones)
 
 
 # Introducción Rápida a PHP
@@ -353,7 +354,102 @@ switch ($favcolor) {
 
 # Ciclos
 
-* `while` - bucles a través de un bloque de código, siempre y cuando la condición especificada es verdadera
-* `do...while` - los bucles a través de un bloque de código una vez, y luego se repite el bucle siempre que la condición especificada es cierto
-* `for` - bucles a través de un bloque de código un número determinado de veces
-* `foreach` - los bucles a través de un bloque de código para cada elemento de una matriz
+1. `while` - bucles a través de un bloque de código, siempre y cuando la condición especificada es verdadera
+2. `do...while` - los bucles a través de un bloque de código una vez, y luego se repite el bucle siempre que la condición especificada es cierto
+3. `for` - bucles a través de un bloque de código un número determinado de veces
+4. `foreach` - los bucles a través de un bloque de código para cada elemento de una matriz
+
+**1.**
+```
+<?php
+$x = 1;
+
+while($x <= 5) {
+    echo "The number is: $x <br>";
+    $x++;
+}
+?>
+```
+**2.**
+```
+<?php
+$x = 1;
+
+do {
+    echo "The number is: $x <br>";
+    $x++;
+} while ($x <= 5);
+?>
+```
+**3.**
+```
+<?php
+for ($x = 0; $x <= 10; $x++) {
+    echo "The number is: $x <br>";
+}
+?>
+```
+**4.**
+```
+<?php
+$colors = array("red", "green", "blue", "yellow");
+
+foreach ($colors as $value) {
+    echo "$value <br>";
+}
+?>
+```
+
+# Funciones
+
+### Sin argumentos
+```
+<?php
+function writeMsg() {
+    echo "Hello world!";
+}
+
+writeMsg(); // call the function
+?>
+```
+
+### Con argumentos
+```
+<?php
+function familyName($fname, $year) {
+    echo "$fname Refsnes. Born in $year <br>";
+}
+
+familyName("Hege", "1975");
+familyName("Stale", "1978");
+familyName("Kai Jim", "1983");
+?>
+```
+
+### Con valor por defecto
+```
+<?php
+function setHeight($minheight = 50) {
+    echo "The height is : $minheight <br>";
+}
+
+setHeight(350);
+setHeight(); // will use the default value of 50
+setHeight(135);
+setHeight(80);
+?>
+```
+
+### Con retorno de valores
+```
+<?php
+function sum($x, $y) {
+    $z = $x + $y;
+    return $z;
+}
+
+echo "5 + 10 = " . sum(5, 10) . "<br>";
+echo "7 + 13 = " . sum(7, 13) . "<br>";
+echo "2 + 4 = " . sum(2, 4);
+?>
+```
