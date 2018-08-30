@@ -4,6 +4,10 @@
 1. [Introducción Rápida a PHP](#introduccion-rapida-a-php)
 2. [Sintaxis](#sintaxis)
 3. [Variables](#variables)
+4. [Constantes](#constantes)
+5. [Condicionales](#condicionales)
+6. [Ciclos](#ciclos)
+
 
 # Introducción Rápida a PHP
 
@@ -232,5 +236,124 @@ PHP soporta los siguientes tipos de datos:
 * Boolean
 * Array
 * Object
-* NULL
+* Null
 * Resource
+
+
+```
+<?php
+// String
+$x = "Hello world!";
+$y = 'Hello world!';
+
+echo $x;
+echo "<br>";
+echo $y;
+
+// Integer
+$x = 5985;
+var_dump($x);
+
+// Float
+$x = 10.365;
+var_dump($x);
+
+// Array
+$cars = array("Volvo","BMW","Toyota");
+var_dump($cars);
+
+// Object
+class Car {
+    function Car() {
+        $this->model = "VW";
+    }
+}
+
+// create an object
+$herbie = new Car();
+
+// show object properties
+echo $herbie->model;
+
+// Null
+$x = "Hello world!";
+$x = null;
+var_dump($x);
+
+
+?>
+```
+
+# Constantes
+
+Una constante es un identificador (nombre) para un valor simple. El valor no se puede cambiar durante la ejecución del código.
+
+Un nombre válido constante comienza con una letra o un guión bajo (sin signo $ antes del nombre de constante).
+
+**Nota**: A diferencia de las variables, las constantes son automáticamente globales a través de todo el código.
+
+```
+<?php
+define("SALUDO", "Bienvenidos a Webapps de atrás para adelante!");
+echo SALUDO;
+?>
+```
+# Operadores
+
+* Operadores aritméticos
+* Operadores de Asignación
+* Operadores de comparación
+* Operadores de incremento / decremento
+* Operadores logicos
+* Operadores de cadenas
+* Operadores de matriz
+
+### [Ejemplos](https://www.w3schools.com/pHP/php_operators.asp)
+
+# Condicionales
+
+* `if` declaración - Ejecuta código si una condición es verdadera
+* `if...else` declaración - Ejecuta código si una condición es verdadera y otro código si esa condición es falsa
+* `if...elseif....else` declaración - ejecuta códigos diferentes por más de dos condiciones
+* `switch` declaración - selecciona uno de los muchos bloques de código para ser ejecutado
+
+```
+<?php
+$t = date("H");
+
+if ($t < "10") {
+    echo "Have a good morning!";
+} elseif ($t < "20") {
+    echo "Have a good day!";
+} else {
+    echo "Have a good night!";
+}
+?>
+```
+
+```
+<?php
+$favcolor = "red";
+
+switch ($favcolor) {
+    case "red":
+        echo "Your favorite color is red!";
+        break;
+    case "blue":
+        echo "Your favorite color is blue!";
+        break;
+    case "green":
+        echo "Your favorite color is green!";
+        break;
+    default:
+        echo "Your favorite color is neither red, blue, nor green!";
+}
+?>
+```
+
+# Ciclos
+
+* `while` - bucles a través de un bloque de código, siempre y cuando la condición especificada es verdadera
+* `do...while` - los bucles a través de un bloque de código una vez, y luego se repite el bucle siempre que la condición especificada es cierto
+* `for` - bucles a través de un bloque de código un número determinado de veces
+* `foreach` - los bucles a través de un bloque de código para cada elemento de una matriz
