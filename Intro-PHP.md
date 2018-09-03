@@ -8,6 +8,8 @@
 5. [Condicionales](#condicionales)
 6. [Ciclos](#ciclos)
 7. [Funciones](#funciones)
+8. [Arreglos](#arreglos)
+9. [Formularios](#formularios)
 
 
 # Introducción Rápida a PHP
@@ -452,4 +454,436 @@ echo "5 + 10 = " . sum(5, 10) . "<br>";
 echo "7 + 13 = " . sum(7, 13) . "<br>";
 echo "2 + 4 = " . sum(2, 4);
 ?>
+```
+# Arreglos
+
+Un arreglo almacena varios valores en una sola variable. Un arreglo puede contener muchos valores bajo un único nombre, y uno puede acceder a los valores individuales referenciando a un número índice del mismo.
+
+En PHP, hay tres tipos de arreglos:
+
+* Arrays indexados - cadenas con un índice numérico
+* Arrays asociativos - cadenas con claves nombradas
+* Arrays multidimensionales - Los arreglos que contienen uno o más arreglos
+
+## Arreglos indexados
+
+Hay dos maneras de crear arreglos indexados:
+
+El índice se puede asignar de forma automática (índice siempre empieza en 0), así:
+```
+$cars = array("Volvo", "BMW", "Toyota");
+```
+o el índice se puede asignar de forma manual:
+```
+$cars[0] = "Volvo";
+$cars[1] = "BMW";
+$cars[2] = "Toyota";
+```
+Ejemplo de recorrido de un arreglo indexado.
+```
+<?php
+$cars = array("Volvo", "BMW", "Toyota");
+$arrlength = count($cars);
+
+for($x = 0; $x < $arrlength; $x++) {
+    echo $cars[$x];
+    echo "<br>";
+}
+?>
+```
+## Arreglos asociativos
+
+Los arreglos asociativos son arreglos que utilizan como claves nombres que referencian a los elementos.
+
+Hay dos maneras de crear un arreglo asociativo:
+```
+$age = array("Peter"=>"35", "Ben"=>"37", "Joe"=>"43");
+```
+o:
+```
+$age['Peter'] = "35";
+$age['Ben'] = "37";
+$age['Joe'] = "43";
+```
+Ejemplo de recorrido de un arreglo asociativo
+```
+<?php
+$age = array("Peter"=>"35", "Ben"=>"37", "Joe"=>"43");
+
+foreach($age as $x => $x_value) {
+    echo "Key=" . $x . ", Value=" . $x_value;
+    echo "<br>";
+}
+?>
+```
+## Arreglos multidimensionales (matrices)
+
+Una matriz bidimensional es un arreglo de arreglos (una matriz tridimensional es una matriz de matrices de arreglos).
+```
+<?php
+$cars = array
+  (
+  array("Volvo",22,18),
+  array("BMW",15,13),
+  array("Saab",5,2),
+  array("Land Rover",17,15)
+  );
+
+  for ($row = 0; $row < 4; $row++) {
+    echo "<p><b>Row number $row</b></p>";
+    echo "<ul>";
+    for ($col = 0; $col < 3; $col++) {
+      echo "<li>".$cars[$row][$col]."</li>";
+    }
+    echo "</ul>";
+  }
+?>
+```
+# Superglobales
+Varias variables predefinidas en PHP son "superglobales", lo que significa que siempre son accesibles, independientemente del alcance -y se puede acceder a ellos desde cualquier función, clase o archivo sin tener que hacer nada especial.
+
+* $GLOBALS
+* $\_SERVER
+* $\_REQUEST
+* $\_POST
+* $\_GET
+* $\_FILES
+* $\_ENV
+* $\_COOKIE
+* $\_SESSION
+
+# Formularios
+```
+<html>
+<body>
+
+<form action="welcome.php" method="post">
+Name: <input type="text" name="name"><br>
+E-mail: <input type="text" name="email"><br>
+<input type="submit">
+</form>
+
+</body>
+</html>
+```
+Cuando el usuario rellena el formulario de arriba y hace clic en el botón de envío, los datos del formulario se envían para su procesamiento en un archivo PHP llamado "welcome.php". Los datos del formulario se envían mediante el método POST HTTP.
+
+Para visualizar los datos presentados que podría simplemente eco de todas las variables. El script "welcome.php" se ve así:
+```
+<html>
+<body>
+
+Welcome <?php echo $_POST["name"]; ?><br>
+Your email address is: <?php echo $_POST["email"]; ?>
+
+</body>
+</html>
+```
+La salida podría ser algo como esto:
+> Welcome John
+>
+> Your email address is john.doe@example.com
+
+## GET vs. POST
+Tanto GET y POST crean una matriz (por ejemplo `array (clave => valor, clave2 => valor2, key3 => valor3, ...)`). Esta matriz tiene pares clave / valor, donde las claves son los nombres de los controles de formulario y los valores son los datos de entrada del usuario.
+
+Tanto GET como POST son tratados como `$_GET` y `$_POST`. Estos son superglobales, lo que significa que siempre son accesibles, independientemente del alcance -y se puede acceder a ellos desde cualquier función, clase o archivo sin tener que hacer nada especial.
+
+`$_GET` es un conjunto de variables pasadas al script actual a través de los parámetros de URL.
+
+`$_POST` es un conjunto de variables pasadas al script actual mediante el método HTTP POST.
+
+### ¿Cuándo a usar GET?
+La información enviada desde un formulario con el método GET es visible para todos (todos los nombres y valores de las variables se muestran en la URL). GET también tiene límites en la cantidad de información a enviar. La limitación es de unos 2.000 caracteres. Sin embargo, ya que las variables se muestran en la URL, es posible marcar la página. Esto puede ser útil en algunos casos.
+
+GET pueden ser utilizados para el envío de datos no sensibles.
+
+**Nota**: GET **nunca** debe ser utilizado para el envío de contraseñas u otra información **sensible**!
+
+### ¿Cuándo utilizar POST?
+La información enviada desde un formulario con el método POST es invisible para los demás (todos los nombres / valores están incrustados dentro del cuerpo de la petición HTTP) y no hay límites en la cantidad de información a enviar.
+
+Por otra parte, POST soporta funciones avanzadas como el soporte para la entrada binaria de varias partes, mientras se suben archivos al servidor.
+
+Sin embargo, debido a que las variables no se muestran en la URL, no es posible marcar la página.
+
+## Validación
+```
+<!DOCTYPE HTML>  
+<html>
+<head>
+</head>
+<body>  
+
+<?php
+// define variables and set to empty values
+$name = $email = $gender = $comment = $website = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $name = test_input($_POST["name"]);
+  $email = test_input($_POST["email"]);
+  $website = test_input($_POST["website"]);
+  $comment = test_input($_POST["comment"]);
+  $gender = test_input($_POST["gender"]);
+}
+
+function test_input($data) {
+  $data = trim($data);
+  $data = stripslashes($data);
+  $data = htmlspecialchars($data);
+  return $data;
+}
+?>
+
+<h2>PHP Form Validation Example</h2>
+<form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">  
+  Name: <input type="text" name="name">
+  <br><br>
+  E-mail: <input type="text" name="email">
+  <br><br>
+  Website: <input type="text" name="website">
+  <br><br>
+  Comment: <textarea name="comment" rows="5" cols="40"></textarea>
+  <br><br>
+  Gender:
+  <input type="radio" name="gender" value="female">Female
+  <input type="radio" name="gender" value="male">Male
+  <input type="radio" name="gender" value="other">Other
+  <br><br>
+  <input type="submit" name="submit" value="Submit">  
+</form>
+
+<?php
+echo "<h2>Your Input:</h2>";
+echo $name;
+echo "<br>";
+echo $email;
+echo "<br>";
+echo $website;
+echo "<br>";
+echo $comment;
+echo "<br>";
+echo $gender;
+?>
+
+</body>
+</html>
+```
+
+> **¿Qué significa la variable**  `$\_SERVER["PHP_SELF"]` **?**
+
+> `$\_SERVER["PHP_SELF"]` es una variable super global que devuelve el nombre de archivo del script que se está ejecutando.
+
+Por lo tanto, `$\_SERVER["PHP_SELF"]` envía los datos del formulario a la misma página, en lugar de pasar a una página diferente. De esta manera, el usuario recibirá mensajes de error en la misma página que el formulario.
+
+> **¿Qué hace la función** `htmlspecialchars()`**?**
+
+> La función `htmlspecialchars()` convierte los caracteres especiales a entidades HTML. Esto significa que va a reemplazar caracteres HTML, como '<' y '>' a `&lt;` y `&gt;`. Esto evita que los atacantes exploten el código mediante la inyección de código HTML o Javascript (Cross-site scripting ataques, XSS) en formas.
+
+### Ejercicio
+
+Analizar el siguiente script.
+```
+<!DOCTYPE HTML>  
+<html>
+<head>
+<style>
+.error {color: #FF0000;}
+</style>
+</head>
+<body>  
+
+<?php
+// define variables and set to empty values
+$nameErr = $emailErr = $genderErr = $websiteErr = "";
+$name = $email = $gender = $comment = $website = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  if (empty($_POST["name"])) {
+    $nameErr = "Name is required";
+  } else {
+    $name = test_input($_POST["name"]);
+  }
+
+  if (empty($_POST["email"])) {
+    $emailErr = "Email is required";
+  } else {
+    $email = test_input($_POST["email"]);
+  }
+
+  if (empty($_POST["website"])) {
+    $website = "";
+  } else {
+    $website = test_input($_POST["website"]);
+  }
+
+  if (empty($_POST["comment"])) {
+    $comment = "";
+  } else {
+    $comment = test_input($_POST["comment"]);
+  }
+
+  if (empty($_POST["gender"])) {
+    $genderErr = "Gender is required";
+  } else {
+    $gender = test_input($_POST["gender"]);
+  }
+}
+
+function test_input($data) {
+  $data = trim($data);
+  $data = stripslashes($data);
+  $data = htmlspecialchars($data);
+  return $data;
+}
+?>
+
+<h2>PHP Form Validation Example</h2>
+<p><span class="error">* required field</span></p>
+<form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">  
+  Name: <input type="text" name="name">
+  <span class="error">* <?php echo $nameErr;?></span>
+  <br><br>
+  E-mail: <input type="text" name="email">
+  <span class="error">* <?php echo $emailErr;?></span>
+  <br><br>
+  Website: <input type="text" name="website">
+  <span class="error"><?php echo $websiteErr;?></span>
+  <br><br>
+  Comment: <textarea name="comment" rows="5" cols="40"></textarea>
+  <br><br>
+  Gender:
+  <input type="radio" name="gender" value="female">Female
+  <input type="radio" name="gender" value="male">Male
+  <input type="radio" name="gender" value="other">Other
+  <span class="error">* <?php echo $genderErr;?></span>
+  <br><br>
+  <input type="submit" name="submit" value="Submit">  
+</form>
+
+<?php
+echo "<h2>Your Input:</h2>";
+echo $name;
+echo "<br>";
+echo $email;
+echo "<br>";
+echo $website;
+echo "<br>";
+echo $comment;
+echo "<br>";
+echo $gender;
+?>
+
+</body>
+</html>
+```
+### Ejercicio
+
+Analizar el siguiente script.
+
+```
+<!DOCTYPE HTML>  
+<html>
+<head>
+<style>
+.error {color: #FF0000;}
+</style>
+</head>
+<body>  
+
+<?php
+// define variables and set to empty values
+$nameErr = $emailErr = $genderErr = $websiteErr = "";
+$name = $email = $gender = $comment = $website = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  if (empty($_POST["name"])) {
+    $nameErr = "Name is required";
+  } else {
+    $name = test_input($_POST["name"]);
+    // check if name only contains letters and whitespace
+    if (!preg_match("/^[a-zA-Z ]*$/",$name)) {
+      $nameErr = "Only letters and white space allowed";
+    }
+  }
+
+  if (empty($_POST["email"])) {
+    $emailErr = "Email is required";
+  } else {
+    $email = test_input($_POST["email"]);
+    // check if e-mail address is well-formed
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+      $emailErr = "Invalid email format";
+    }
+  }
+
+  if (empty($_POST["website"])) {
+    $website = "";
+  } else {
+    $website = test_input($_POST["website"]);
+    // check if URL address syntax is valid (this regular expression also allows dashes in the URL)
+    if (!preg_match("/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i",$website)) {
+      $websiteErr = "Invalid URL";
+    }
+  }
+
+  if (empty($_POST["comment"])) {
+    $comment = "";
+  } else {
+    $comment = test_input($_POST["comment"]);
+  }
+
+  if (empty($_POST["gender"])) {
+    $genderErr = "Gender is required";
+  } else {
+    $gender = test_input($_POST["gender"]);
+  }
+}
+
+function test_input($data) {
+  $data = trim($data);
+  $data = stripslashes($data);
+  $data = htmlspecialchars($data);
+  return $data;
+}
+?>
+
+<h2>PHP Form Validation Example</h2>
+<p><span class="error">* required field</span></p>
+<form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">  
+  Name: <input type="text" name="name" value="<?php echo $name;?>">
+  <span class="error">* <?php echo $nameErr;?></span>
+  <br><br>
+  E-mail: <input type="text" name="email" value="<?php echo $email;?>">
+  <span class="error">* <?php echo $emailErr;?></span>
+  <br><br>
+  Website: <input type="text" name="website" value="<?php echo $website;?>">
+  <span class="error"><?php echo $websiteErr;?></span>
+  <br><br>
+  Comment: <textarea name="comment" rows="5" cols="40"><?php echo $comment;?></textarea>
+  <br><br>
+  Gender:
+  <input type="radio" name="gender" <?php if (isset($gender) && $gender=="female") echo "checked";?> value="female">Female
+  <input type="radio" name="gender" <?php if (isset($gender) && $gender=="male") echo "checked";?> value="male">Male
+  <input type="radio" name="gender" <?php if (isset($gender) && $gender=="other") echo "checked";?> value="other">Other  
+  <span class="error">* <?php echo $genderErr;?></span>
+  <br><br>
+  <input type="submit" name="submit" value="Submit">  
+</form>
+
+<?php
+echo "<h2>Your Input:</h2>";
+echo $name;
+echo "<br>";
+echo $email;
+echo "<br>";
+echo $website;
+echo "<br>";
+echo $comment;
+echo "<br>";
+echo $gender;
+?>
+
+</body>
+</html>
 ```
