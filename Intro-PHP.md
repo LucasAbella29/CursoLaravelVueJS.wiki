@@ -45,7 +45,7 @@ Un script PHP se puede colocar en cualquier parte del documento.
 
 Un script PHP comienza con `<?php` Y termina con `?>`
 
-```
+```php
 <?php
 // PHP code goes here
 ?>
@@ -58,7 +58,7 @@ Un archivo PHP normalmente contiene etiquetas HTML, y un código de programació
 A continuación, tenemos un ejemplo de un archivo PHP simple, con un script PHP que utiliza una función integrada en PHP "echo" para generar el texto "Hello World!" como salida en una página web:
 
 **Ejemplo**
-```
+```php
 <!DOCTYPE html>
 <html>
 <body>
@@ -77,7 +77,7 @@ echo "Hello World!";
 
 Un comentario en el código PHP es una línea que no se ejecuta como parte del programa. Su único propósito es ser leído por alguien que está accediendo al código.
 
-```
+```php
 <?php
 // This is a single-line comment
 
@@ -107,7 +107,7 @@ Cuando se asigna un valor a una variable de texto, poner comillas alrededor del 
 
 A diferencia de otros lenguajes de programación, PHP tiene ningún mandato para declarar una variable. Se creó el primer momento en que se asigna un valor a la misma.
 
-```
+```php
 <?php
 $txt = "Hello world!";
 $x = 5;
@@ -126,14 +126,14 @@ Una variable puede tener un nombre corto (como X e Y) o un nombre más descripti
 
 ## Mostrar variables
 
-```
+```php
 <?php
 $txt = "W3Schools.com";
 echo "I love $txt!";
 ?>
 ```
 
-```
+```php
 <?php
 $x = 5;
 $y = 4;
@@ -153,7 +153,7 @@ En PHP, las variables se pueden declarar en cualquier parte del código. El alca
 * estático
 
 Una variable declarada fuera de una función tiene un alcance global y sólo se puede acceder fuera de una función:
-```
+```php
 <?php
 $x = 5; // global scope
 
@@ -167,7 +167,7 @@ echo "<p>Variable x outside function is: $x</p>";
 ?>
 ```
 Una variable declarada dentro de una función tiene un alcance local y sólo se puede acceder dentro de esa función:
-```
+```php
 <?php
 function myTest() {
     $x = 5; // local scope
@@ -183,7 +183,7 @@ echo "<p>Variable x outside function is: $x</p>";
 
 La palabra clave `global` se utiliza para acceder a una variable global dentro de una función. Para ello, se utiliza la palabra clave `global` antes de las variables (dentro de la función):
 
-```
+```php
 <?php
 $x = 5;
 $y = 10;
@@ -200,7 +200,7 @@ echo $y; // outputs 15
 PHP también almacena todas las variables globales en una matriz llamada `$GLOBALS[Índice]`. El índice contiene el nombre de la variable. Esta matriz también se puede acceder desde dentro de las funciones y se puede utilizar para actualizar las variables globales directamente.
 
 El ejemplo anterior se puede reescribir como esto:
-```
+```php
 <?php
 $x = 5;
 $y = 10;
@@ -216,7 +216,7 @@ echo $y; // outputs 15
 Normalmente, cuando se ha completado/ejecutado una función, todas sus variables se eliminan. Sin embargo, a veces queremos que una variable local no se elimine. Lo necesitamos para un trabajo más.
 
 Para ello, utilice la palabra clave `static` cuando se declara la variable:
-```
+```php
 <?php
 function myTest() {
     static $x = 0;
@@ -244,7 +244,7 @@ PHP soporta los siguientes tipos de datos:
 * Resource
 
 
-```
+```php
 <?php
 // String
 $x = "Hello world!";
@@ -296,7 +296,7 @@ Un nombre válido constante comienza con una letra o un guión bajo (sin signo $
 
 **Nota**: A diferencia de las variables, las constantes son automáticamente globales a través de todo el código.
 
-```
+```php
 <?php
 define("SALUDO", "Bienvenidos a Webapps de atrás para adelante!");
 echo SALUDO;
@@ -321,7 +321,7 @@ echo SALUDO;
 * `if...elseif....else` declaración - ejecuta códigos diferentes por más de dos condiciones
 * `switch` declaración - selecciona uno de los muchos bloques de código para ser ejecutado
 
-```
+```php
 <?php
 $t = date("H");
 
@@ -335,7 +335,7 @@ if ($t < "10") {
 ?>
 ```
 
-```
+```php
 <?php
 $favcolor = "red";
 
@@ -363,7 +363,7 @@ switch ($favcolor) {
 4. `foreach` - los bucles a través de un bloque de código para cada elemento de una matriz
 
 **1.**
-```
+```php
 <?php
 $x = 1;
 
@@ -374,7 +374,7 @@ while($x <= 5) {
 ?>
 ```
 **2.**
-```
+```php
 <?php
 $x = 1;
 
@@ -385,7 +385,7 @@ do {
 ?>
 ```
 **3.**
-```
+```php
 <?php
 for ($x = 0; $x <= 10; $x++) {
     echo "The number is: $x <br>";
@@ -393,7 +393,7 @@ for ($x = 0; $x <= 10; $x++) {
 ?>
 ```
 **4.**
-```
+```php
 <?php
 $colors = array("red", "green", "blue", "yellow");
 
@@ -406,7 +406,7 @@ foreach ($colors as $value) {
 # Funciones
 
 ### Sin argumentos
-```
+```php
 <?php
 function writeMsg() {
     echo "Hello world!";
@@ -417,7 +417,7 @@ writeMsg(); // call the function
 ```
 
 ### Con argumentos
-```
+```php
 <?php
 function familyName($fname, $year) {
     echo "$fname Refsnes. Born in $year <br>";
@@ -430,7 +430,7 @@ familyName("Kai Jim", "1983");
 ```
 
 ### Con valor por defecto
-```
+```php
 <?php
 function setHeight($minheight = 50) {
     echo "The height is : $minheight <br>";
@@ -444,7 +444,7 @@ setHeight(80);
 ```
 
 ### Con retorno de valores
-```
+```php
 <?php
 function sum($x, $y) {
     $z = $x + $y;
@@ -471,17 +471,17 @@ En PHP, hay tres tipos de arreglos:
 Hay dos maneras de crear arreglos indexados:
 
 El índice se puede asignar de forma automática (índice siempre empieza en 0), así:
-```
+```php
 $cars = array("Volvo", "BMW", "Toyota");
 ```
 o el índice se puede asignar de forma manual:
-```
+```php
 $cars[0] = "Volvo";
 $cars[1] = "BMW";
 $cars[2] = "Toyota";
 ```
 Ejemplo de recorrido de un arreglo indexado.
-```
+```php
 <?php
 $cars = array("Volvo", "BMW", "Toyota");
 $arrlength = count($cars);
@@ -497,17 +497,17 @@ for($x = 0; $x < $arrlength; $x++) {
 Los arreglos asociativos son arreglos que utilizan como claves nombres que referencian a los elementos.
 
 Hay dos maneras de crear un arreglo asociativo:
-```
+```php
 $age = array("Peter"=>"35", "Ben"=>"37", "Joe"=>"43");
 ```
 o:
-```
+```php
 $age['Peter'] = "35";
 $age['Ben'] = "37";
 $age['Joe'] = "43";
 ```
 Ejemplo de recorrido de un arreglo asociativo
-```
+```php
 <?php
 $age = array("Peter"=>"35", "Ben"=>"37", "Joe"=>"43");
 
@@ -520,7 +520,7 @@ foreach($age as $x => $x_value) {
 ## Arreglos multidimensionales (matrices)
 
 Una matriz bidimensional es un arreglo de arreglos (una matriz tridimensional es una matriz de matrices de arreglos).
-```
+```php
 <?php
 $cars = array
   (
@@ -554,7 +554,7 @@ Varias variables predefinidas en PHP son "superglobales", lo que significa que s
 * $\_SESSION
 
 # Formularios
-```
+```php
 <html>
 <body>
 
@@ -570,7 +570,7 @@ E-mail: <input type="text" name="email"><br>
 Cuando el usuario rellena el formulario de arriba y hace clic en el botón de envío, los datos del formulario se envían para su procesamiento en un archivo PHP llamado "welcome.php". Los datos del formulario se envían mediante el método POST HTTP.
 
 Para visualizar los datos presentados que podría simplemente eco de todas las variables. El script "welcome.php" se ve así:
-```
+```php
 <html>
 <body>
 
@@ -609,7 +609,7 @@ Por otra parte, POST soporta funciones avanzadas como el soporte para la entrada
 Sin embargo, debido a que las variables no se muestran en la URL, no es posible marcar la página.
 
 ## Validación
-```
+```php
 <!DOCTYPE HTML>  
 <html>
 <head>
@@ -684,7 +684,7 @@ Por lo tanto, `$\_SERVER["PHP_SELF"]` envía los datos del formulario a la misma
 ### Ejercicio
 
 Analizar el siguiente script.
-```
+```php
 <!DOCTYPE HTML>  
 <html>
 <head>
@@ -782,7 +782,7 @@ echo $gender;
 
 Analizar el siguiente script.
 
-```
+```php
 <!DOCTYPE HTML>  
 <html>
 <head>
@@ -911,7 +911,7 @@ Los datos de una base de datos MySQL se almacenan en tablas. Una tabla es una co
 
 ## Conectarse a MySQL con PDO
 
-```
+```php
 <?php
 $servername = "localhost";
 $username = "username";
@@ -931,11 +931,11 @@ catch(PDOException $e)
 ```
 
 ### Cerrar la conexión
-```
+```php
 $conn = null;
 ```
 ## Crear una Base de Datos
-```
+```php
 <?php
 $servername = "localhost";
 $username = "username";
@@ -959,7 +959,7 @@ $conn = null;
 ?>
 ```
 ## Crear una Tabla en la Base de Datos
-```
+```php
 <?php
 $servername = "localhost";
 $username = "username";
@@ -993,7 +993,7 @@ $conn = null;
 ?>
 ```
 ## Insertar datos en una Tabla en una Base de Datos
-```
+```php
 <?php
 $servername = "localhost";
 $username = "username";
@@ -1021,7 +1021,7 @@ $conn = null;
 ## Obtener ID del último registro insertado
 
 Si realizamos un INSERT o UPDATE en una tabla con un campo AUTO_INCREMENT, podemos obtener el ID del último registro insertado / modificada inmediatamente.
-```
+```php
 <?php
 $servername = "localhost";
 $username = "username";
@@ -1050,7 +1050,7 @@ $conn = null;
 ## Seleccionar (obtener) datos de una base de datos
 
 El ejemplo siguiente utiliza declaraciones preparadas. Se selecciona el ID, nombre y apellidos columnas de la tabla MyGuests y lo muestra en una tabla HTML
-```
+```php
 <?php
 echo "<table style='border: solid 1px black;'>";
 echo "<tr><th>Id</th><th>Firstname</th><th>Lastname</th></tr>";
@@ -1098,7 +1098,7 @@ echo "</table>";
 ?>
 ```
 ## Eliminar datos de una tabla
-```
+```php
 <?php
 $servername = "localhost";
 $username = "username";
@@ -1126,7 +1126,7 @@ $conn = null;
 ?>
 ```
 ## Actualizar datos en una tabla
-```
+```phpphp
 <?php
 $servername = "localhost";
 $username = "username";
