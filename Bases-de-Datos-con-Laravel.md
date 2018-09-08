@@ -5,7 +5,9 @@
 3. [Crear y asociar tablas](#crear-y-asociar-tablas)
 4. [Seeders](#seeders)
 5. [SQL](#sql)
-
+6. [Manejo de Atributos](#manejo-de-atributos)
+7. [Relaciones con Eloquent](#relaciones-con-eloquent)
+8. [Model Factories](#model-factories)
 
 
 ## Migraciones
@@ -495,6 +497,284 @@ Omitiendo el método `select` al utilizar `DB::table` podemos retornar todas las
 $profession = DB::table('professions')->where('title', '=', 'Desarrollador back-end')->first();
 ```
 
+## ORM Eloquent
 
+Para trabajar con bases de datos en Laravel no necesitamos escribir SQL de forma manual, ni siquiera utilizar el constructor de consultas. Laravel nos permite interactuar con la base de datos a un nivel mucho más alto a través del **ORM Eloquent**. Utilizando Eloquent podemos trabajar con modelos, que son clases que representan nuestras tablas en la base de datos y nos proveen de métodos con los que podemos interactuar en una interfaz más “elocuente” y orientada a objetos.
 
+### Generar un modelo
+Los modelos los podemos generar desde la consola utilizando el comando `make:model` de Artisan:
+```bash
+php artisan make:model Profession
+```
+La convención es nombrar al modelo con su primera letra en mayúsculas y escribirlo en singular (por ejemplo: “Profession” en vez de “professions”). Si queremos agregar dos palabras en el nombre, la convención es colocar la primera letra de cada palabra en mayúscula:
+```bash
+php artisan make:model ProfessionCategory
+```
+> Este formato es conocido como “Studly Caps”.
 
+Por defecto los modelos serán generados en el directorio `app` de nuestra aplicación, con su nombre más la extensión `.php`. En nuestra caso `Profession.php` o `ProfessionCategory.php`. También podemos generar el modelo dentro de otro directorio, especificando el nombre del directorio antes del modelo:
+```bash
+php artisan make:model Models/Profession
+```
+En este caso el modelo `Profession.php` se encontrará en `app/Models/`. De no existir el directorio especificado, Laravel lo va a crear por nosotros.
+
+### Especificar la tabla relacionada al modelo manualmente
+Al utilizar un modelo no es obligatorio especificar el nombre de la tabla si seguimos las convenciones de Eloquent. Por ejemplo si utilizamos como nombre de modelo `Profession` Laravel hará las consultas a la tabla `professions`. Si utilizamos `User` Laravel hará las consultas a la tabla `users`. Por último si nuestro modelo fuese `ProfessionCategory` la tabla por defecto sería `profession_categories`.
+
+En caso de que el nombre de la tabla no sea igual al nombre del modelo, debemos especificarlo en el modelo definiendo la propiedad `$table`:
+```php
+class Profession extends Model
+{
+    protected $table = 'my_professions';
+}
+```
+
+### Insertar datos utilizando un modelo
+
+Podemos insertar datos llamando al método `create` del modelo:
+```php
+\App\Profession::create([
+    'title' => 'Desarrollador back-end',
+]);
+```
+
+Importando el modelo al principio del archivo, evitamos tener que hacer referencia a `\App\Profession` cada vez que trabajemos con el modelo:
+```php
+use App\Profession;
+```
+
+Luego de importar el modelo, podemos hacerle referencia directamente:
+```php
+Profession::create([
+    'title' => 'Desarrollador back-end',
+]);
+```
+
+### Eliminar campos timestamps
+
+Al insertar datos utilizando un modelo, Eloquent se encargará de cargar los valores de los campos `created_at` y `updated_at` de la tabla. Si no queremos utilizar estos campos, dentro de nuestro modelo debemos agregar la propiedad pública `$timestamps` y darle el valor de `false`:
+```php
+public $timestamps = false;
+```
+
+### Realizar consultas
+Podemos utilizar los modelos para hacer consultas a la base de datos. Utilizando el método `all()` obtenemos todo el contenido de la tabla:
+```php
+$professions = Profession::all();
+```
+También podemos encadenar métodos del constructor de consultas para obtener resultados más específicos:
+```php
+$professionId = Profession::where('title', 'desarrollador back-end')->value('id');
+```
+Podemos retonar un resultado dependiendo de su id mediante el método `find()`:
+```php
+$profession = Profession::find(1);
+```
+
+## Manejo de Atributos
+
+La asignación de atributos la haremos utilizando asignación masiva e individual, y veremos de qué se trata el error `MassAssignmentException`, cómo solucionarlo y cual es la protección que nos ofrece Laravel para evitar la inyección de atributos no deseados cuando cargamos datos provenientes de la petición de un usuario (por ejemplo a través de un formulario o API). 
+
+### Leer y asignar atributos
+Cuando trabajamos con Eloquent, todos los atributos de un modelo (o columnas de un registro) son tratados como si fueran propiedades públicas de la clase. Por ejemplo si quieres obtener el nombre de un usuario almacenado en la variable `$user`, puedes escribir: 
+```php
+$user->name; // obtiene el nombre del usuario.
+```
+
+Para re-asignar otro nombre puedes escribir `$user->name = 'Leo';`
+
+Estos cambios no serán guardados automáticamente en la tabla de usuarios en la base de datos, sino que necesitas ejecutar el método `save` para hacer esto:
+```php
+$user->save(); //inserta o actualiza el usuario en la base de datos
+```
+
+Eloquent es lo suficientemente inteligente para saber si debe ejecutar un `INSERT` o un `UPDATE` dependiendo si el usuario existe o no, respectivamente.
+
+> La propiedad `exists` de Eloquent, nos permite averiguar si un modelo existe o no, ejemplo: `$user->exists`, devuelve `TRUE` si el usuario ya existe en la base de datos, `FALSE` de lo contrario.
+
+### Evitar fallos de seguridad por asignación masiva de datos
+
+La excepción `MassAssignmentException` es una forma en la que el ORM nos protege. Una vulnerabilidad de asignación masiva ocurre cuando un usuario envía un parametro inesperado mediante una solicitud y dicho parametro realiza un cambio en la base de datos que no esperabas. Por ejemplo, un usuario podría, utilizando Chrome Developer Tools o herramientas similares, agregar un campo oculto llamado `is_admin` con el valor `1` y enviar la solicitud de registro de esta manera. Si no tienes cuidado con esto entonces cualquier usuario podría convertirse en administrador de tu aplicación, con consecuencias nefastas para tu sistema.
+
+Para evitar esto, dentro del modelo agregamos la propiedad `$fillable` y asignamos como valor un array con las columnas que queremos permitir que puedan ser cargadas de forma masiva:
+```php
+class User extends Model
+{
+    protected $fillable = ['name', 'password', 'email'];
+}
+```
+También tenemos disponible la propiedad `$guarded`. Al igual que `$fillable`, esta propiedad tendrá como valor un array, pero en este caso las columnas que indicamos son las que no queremos que puedan ser cargadas de forma masiva:
+```php
+class User extends Model
+{
+    protected $guarded = ['is_admin'];
+}
+```
+
+### Asignar un campo no fillable
+
+Para asignar un valor a un campo que no está dentro de `$fillable`, podemos asignar una nueva instancia de un modelo en una variable y luego asignar el campo de forma manual:
+```php
+$user = new User(['name' => 'Duilio', 'password' => bcrypt('123')]);
+
+$user->is_admin = true;
+
+$user->save();
+```
+
+> Nota que `new User($datos)` solo crea un nuevo modelo sin persistirlo en la base de datos mientras que `User::create($datos)` crea un nuevo modelo y lo inserta en la base de datos en un solo paso.
+
+### Convertir atributos
+
+La propiedad `$casts` nos permite convertir atributos a diferentes tipos de datos dentro de un modelo. `$casts` recibe como valor un array donde la llave es el nombre del atributo que será convertido y el valor el tipo al que lo queremos convertir:
+```php
+protected $casts = [
+    'is_admin' => 'boolean'
+];
+```
+En este caso convertimos la propiedad is_admin a boolean.
+
+## Relaciones con Eloquent
+
+Las tablas de una base de datos a menudo están relacionadas unas con otras. Por ejemplo, un usuario puede estar asociado a una profesión y una profesión puede tener muchos usuarios asociados. Utilizando el ORM Eloquent podemos hacer que este proceso sea mucho más fácil, trabajando con las relaciones directamente dentro de nuestros modelos (usando Programación Orientada a Objetos) y creando métodos personalizados que nos evitarán tener que construir consultas de forma manual.
+
+### Relaciones *“Pertenece a”*
+
+El método `belongsTo` nos permite trabajar con relaciones donde un registro pertenece a otro registro. Este método acepta como primer argumento el nombre de la clase que queremos vincular. Eloquent determina el nombre de la llave foránea a partir del nombre del método (en este caso `profession`) y agregando el sufijo `_id` a este:
+```php
+public function profession()
+{
+    return $this->belongsTo(Profession::class);
+}
+```
+Si en tu base de datos el nombre de la llave foránea no sigue esta convención puedes pasar el nombre de la columna como segundo argumento:
+```php
+public function profession()
+{
+    return $this->belongsTo(Profession::class, 'id_profession');
+}
+```
+Por otro lado, si el modelo padre no usa una columna id como su llave primaria o quieres relacionar el modelo a una columna diferente, puedes pasar un tercer argumento especificando el nombre de la columna que actuaría como llave del modelo padre:
+```php
+public function profession()
+{
+    return $this->belongsTo(Profession::class, 'profession_name', 'name');
+}
+```
+En este caso Eloquent buscará la relación entre la columna `profession_name` del modelo `Users` y la columna `name` del modelo `Profession`.
+
+Hecho esto, utilizando cualquiera de las formas anteriores, podemos obtener la profesión del usuario:
+```php
+$user = User::first();
+$user->profession;
+```
+
+### Relaciones uno a muchos con *hasMany*
+
+Una relación uno a muchos es utilizada cuando un modelo puede tener muchos otros modelos relacionados. Por ejemplo, una profesión puede tener un número indeterminado de usuarios asociados a ésta. Dentro del modelo Profession podemos decir que una profesión tiene muchos usuarios:
+
+```php
+public function users()
+{
+    return $this->hasMany(User::class);
+}
+```
+Ahora podemos obtener todos los usuarios de una profesión:
+```php
+$profession = Profession:first();
+$profession->users;
+```
+> Los métodos que nos permiten relacionar un modelo con muchos otros siempre van a retornar una colección, así esté vacía y los métodos que nos permiten relacionar un modelo con otro van a retornar el modelo o null.
+
+### Construir consultas
+
+Podemos construir una consulta llamando al método de una relación. Por ejemplo, encadenando el método `where()` a `users()` podemos obtener todos los usuarios asociados a una profesión pero que tengan la columna `is_admin` como `true`:
+```php
+$profession->users()->where('is_admin', true)->get();
+```
+
+## Model Factories
+
+Los Model Factories nos permiten crear registros de prueba, ya sea para cargar nuestra base de datos con “información falsa” o “información de prueba” o para crear las condiciones necesarias para ejecutar pruebas automatizadas.
+
+### Generar un Model Factory
+
+Para poder utilizar un Model Factory necesitamos generarlo primero con el comando `make:factory`. El Model Factory será generado en el directorio `database/factories`.
+```bash
+php artisan make:factory ProfessionFactory
+```
+Dentro de nuestro Model Factory especificamos el atributo o los atributos que queremos generar de forma aleatoria:
+```php
+$factory->define(\App\Profession::class, function (Faker $faker) {
+    return [
+        'title' => $faker->sentence
+    ];
+});
+```
+Además es importante que indiquemos el nombre del modelo que queremos enlazar a dicho Model Factory (en este caso ` \App\Profession::class`).
+
+Para no tener que agregar el nombre del modelo de forma manual podemos pasar la opción `--model` al comando `make:factory`:
+```bash
+php artisan make:factory ProfessionFactory --model=Profession
+```
+Al generar un modelo con el comando `make:model` también podemos generar un Model Factory y/o una migración pasando las opciones `-f` y/o `-m` por ejemplo:
+```bash
+php artisan make:model Skill -mf
+```
+Utilizando el componente de PHP Faker indicamos que el valor de title será una oración aleatoria:
+```php
+$factory->define(\App\Profession::class, function (Faker $faker) {
+    return [
+        'title' => $faker->sentence
+    ];
+});
+```
+Pasando un número como primer argumento a `sentence` podemos indicar el número de palabras que queremos que contenga la oración: `$faker->sentence(3)`. Esto devolverá oraciones con 2, 3 o 4 palabras, o si queremos estrictamente que sean 3 palabras podemos llamar al método de esta forma: `$faker->sentence(3, false)`
+
+### Componente Faker
+El componente Faker es una librería de PHP que genera datos de prueba por nosotros. Por ejemplo, podemos generar un nombre:
+```php
+$faker->name;
+// 'Jazmyne Romaguera'
+```
+O un texto aleatorio:
+```php
+$faker->text;
+// Dolores sit sint laboriosam dolorem culpa et autem. Beatae nam sunt fugit
+// et sit et mollitia sed.
+```
+Incluso números de teléfono:
+```php
+$faker->cellphone;
+// 9432-5656
+```
+
+### Utilizar un Model Factory
+Para utilizar un Model Factory debemos llamar al helper `factory`, especificando el nombre del modelo como argumento y finalmente encadenando el llamado al método create.
+```php
+factory(User::class())->create();
+```
+Esto va a crear un usuario en la base de datos y va a retornar el modelo en cuestión, en este caso un objeto de la clase `User`:
+```php
+App\User {
+    name: "Jazmyne Romaguera",
+    email: "ciara.willms@example.com",
+    updated_at: "2017-11-24 15:55:32",
+    created_at: "2017-11-24 15:55:32",
+    id: 4,
+}
+```
+Cada vez que ejecutamos el método `create()` creamos un nuevo registro aleatorio. Si pasamos un array asociativo al método `create()` podemos sobrescribir o asignar propiedades extras:
+```php
+factory(User::class)->create([
+    'profession_id' => $professionId
+]);
+```
+Para cargar un determinado número de registros pasamos como segundo argumento la cantidad que queremos crear:
+```php
+factory(User::class, 48)->create();
+```
+También podemos lograrlo utilizando el método `times()`:
+```php
+factory(User::class)->times(48)->create();
+```
