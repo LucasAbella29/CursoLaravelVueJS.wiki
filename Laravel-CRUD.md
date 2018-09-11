@@ -6,6 +6,8 @@
 2. [Creación de la Migración](#creación-de-la-migración)
 3. [Creación del Modelo](#creación-del-modelo)
 4. [Creación del Controlador](#creación-del-controlador)
+5. [Creación de Rutas](#creación-de-rutas)
+6. [Creación de Vistas](#creación-de-vistas)
 
 
 ## Instalación de Laravel
