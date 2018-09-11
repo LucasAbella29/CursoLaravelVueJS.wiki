@@ -124,7 +124,7 @@ class ViandaController extends Controller
     {
         //
         $viandas = Vianda::orderBy('id','DESC')->paginate(3);
-        return view('Vianda.index',compact('viandas')); 
+        return view('vianda.index',compact('viandas')); 
     }
 
     /**
@@ -135,7 +135,7 @@ class ViandaController extends Controller
     public function create()
     {
         //
-        return view('Vianda.create');
+        return view('vianda.create');
     }
 
     /**
@@ -266,7 +266,7 @@ Vamos a `/resources/views/` y creamos una nueva carpeta llamada `layouts` y dent
 ```
 ### Vistas individuales
 
-Posteriormente en la ruta `/resources/views/` creamos una nueva carpeta llamada `Vianda` que va contener las vistas (index, create, show, edit). Dentro de esta carpeta creamos el archivo `index.blade.php` como se muestra a continuación:
+Posteriormente en la ruta `/resources/views/` creamos una nueva carpeta llamada `vianda` que va contener las vistas (index, create, show, edit). Dentro de esta carpeta creamos el archivo `index.blade.php` como se muestra a continuación:
 ```php
 @extends('layouts.layout')
 @section('content')
@@ -298,10 +298,10 @@ Posteriormente en la ruta `/resources/views/` creamos una nueva carpeta llamada 
                 <td>{{$vianda->nombre}}</td>
                 <td>{{$vianda->descripcion}}</td>
                 <td>{{$vianda->precio}}</td>
-                <td>{{$libro->vegetariana}}</td>
+                <td>{{$vianda->vegetariana}}</td>
                 <td><a class="btn btn-primary btn-xs" href="{{action('ViandaController@edit', $vianda->id)}}" ><span class="glyphicon glyphicon-pencil"></span></a></td>
                 <td>
-                  <form action="{{action('ViandaController@destroy', $Vianda->id)}}" method="post">
+                  <form action="{{action('ViandaController@destroy', $vianda->id)}}" method="post">
                    {{csrf_field()}}
                    <input name="_method" type="hidden" value="DELETE">
 
