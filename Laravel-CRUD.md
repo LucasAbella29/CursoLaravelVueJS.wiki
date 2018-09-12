@@ -470,3 +470,5 @@ Archivo `edit.blade.php`
 	</section>
 	@endsection
 ```
+
+**Nota**: Para ejecutar el proyecto debes poner en tu navegador `localhost/nombre-proyecto/vianda` y tener levantado el servidor (XAMPP, WAMP etc.). Esto también se puede hacer con el comando `php artisan serve`
