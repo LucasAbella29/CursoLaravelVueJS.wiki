@@ -9,7 +9,7 @@
     * XML
     * Ctype
     * JSON
-* Composer
+* [Composer](https://getcomposer.org)
 
 ***
 
