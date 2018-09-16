@@ -1126,7 +1126,7 @@ $conn = null;
 ?>
 ```
 ## Actualizar datos en una tabla
-```phpphp
+```php
 <?php
 $servername = "localhost";
 $username = "username";
