@@ -90,3 +90,35 @@ var app = new Vue({
     </div>
 </div>
 ```
+
+## Eventos y Métodos
+
+El objetivo de desarrollar una SPA (Single Page Application) es que haya cambios de forma dinámica en el proyecto. Esto se puede lograr utilizando métodos que realizan cambios y eventos que disparen estos métodos.
+
+Los métodos se indican al igual que los datos en un objeto-propiedad llamado methods.
+
+En el siguiente ejemplo, se intenta añadir un elemento <button> que escuche un evento de click y dispare un metodo `toggleMostrar` que lo único que hará es cambiar el valor del dato `mostrar` al contrario para mostrar los elementos anteriores o no.
+
+```html
+<div id="app">
+    <div v-if="mostrar">
+      {{ mensaje }}
+      <img :src="imagen" />
+    </div>
+    <button v-on:click="toggleMostrar">Mostrar/Ocultar</button>
+</div>
+```
+
+El evento se añade con la directiva `v-on:click` para el caso de responder ante un click del botón. Hay multitud de eventos: `hover`, `submit`, `change`, etc...
+
+También podemos utilizar la forma abreviada que propone Vue que es `@click`, es decir se sustituye `v-on` por un `@`:
+
+```html
+<div id="app">
+    <div v-if="mostrar">
+      {{ mensaje }}
+      <img :src="imagen" />
+    </div>
+    <button @click="toggleMostrar">Mostrar/Ocultar</button>
+</div>
+```
