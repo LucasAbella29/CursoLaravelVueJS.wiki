@@ -44,7 +44,49 @@ var app = new Vue({
   el: '#app',
   data: {
     mensaje: "Hola Vue!",
-    imagen: ""
+    imagen: "https://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
   }
 })
+```
+
+El dato **imagen** contiene la URL de una imagen jpg. Para poder mostrarla en la vista utilizando un elemento `<img>` se debe pasar al atributo `src` el nombre de la variable, entre comillas, y utilizar la directiva de Vue `v-bind` para enlazar el modelo:
+
+```html
+<div id="app">
+    {{ mensaje }}
+    <img v-bind:src="imagen" />
+</div>
+```
+
+De esta forma se podrá ver la imagen en el navegador.
+
+También se puede usar la forma abreviada que ofrece Vue, y es que cuando se trate de un atributo, podemos prescindir del texto v-bind y utilizar únicamente dos puntos :
+
+```html
+<div id="app">
+    {{ mensaje }}
+    <img :src="imagen" />
+</div>
+```
+
+Existe un gran número de directivas, por ejemplo si queremos mostrar algo o no dependiendo de un dato, podemos utilizar v-if o v-show y v-hide:
+
+```javascript
+var app = new Vue({
+  el: '#app',
+  data: {
+    mostrar: false,
+    mensaje: "Hola Vue!",
+    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
+  }
+})
+```
+
+```html
+<div id="app">
+    <div v-if="mostrar">
+      {{ mensaje }}
+      <img :src="imagen" />
+    </div>
+</div>
 ```
