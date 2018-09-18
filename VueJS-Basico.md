@@ -122,3 +122,60 @@ También podemos utilizar la forma abreviada que propone Vue que es `@click`, es
     <button @click="toggleMostrar">Mostrar/Ocultar</button>
 </div>
 ```
+
+Ahora el código JavaScript sería el siguiente:
+
+```javascript
+var app = new Vue({
+  el: '#app',
+  data: {
+    mostrar: true,
+    mensaje: "Hola Vue!",
+    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
+  },
+  methods: {
+    toggleMostrar: function () {
+      this.mostrar = !this.mostrar
+    }
+  }
+})
+```
+
+Darse cuenta que para hacer uso del dato `mostrar` dentro de los métodos, hay que utilizar el objeto `this` si no no podríamos referenciarlo y utilizarlo.
+
+Ahora, cada vez que hagamos click en el botón, en el navegador se mostrará u ocultará la información.
+
+## Templates
+
+También se puede trabajar con templates, es decir, tener el código HTML en la instancia de Vue. No es la mejor práctica, pero para algo puntual puede ser muy útil. Así, por ejemplo, se trabajaba con Angular v1 en sus inicios.
+
+Es posible reducir el código anterior al siguiente HTML y JavaScript
+
+```html
+<div id="app"></div>
+```
+
+```javascript
+var app = new Vue({
+  el: '#app',
+  template: `
+    <div>
+      <div v-if="mostrar">
+        {{ mensaje }}
+        <img :src="imagen" />
+      </div>
+      <button @click="toggleMostrar">Mostrar/Ocultar</button>
+    </div>
+  `,
+  data: {
+    mostrar: true,
+    mensaje: "Hola Vue!",
+    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
+  },
+  methods: {
+    toggleMostrar: function () {
+      this.mostrar = !this.mostrar
+    }
+  }
+})
+```
