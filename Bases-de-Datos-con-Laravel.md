@@ -167,7 +167,7 @@ Dentro del método `up()` de la migración en lugar de usar el método `create` 
 ```php
 <?php
 //...
-Schema::table('users', (Blueprint $table)) {
+Schema::table('users', function (Blueprint $table) {
     $table->string('profession', 50)->nullable();
 });
 ```
@@ -188,7 +188,7 @@ Al modificar una migración utilizando `Schema::table` y agregar una columna, es
 ```php
 <?php
 //...
-Schema::table('users', function (Blueprint $table)) {
+Schema::table('users', function (Blueprint $table) {
     $table->string('profession', 50)->nullable()->after('password');
 });
 ```
