@@ -179,3 +179,69 @@ var app = new Vue({
   }
 })
 ```
+
+En el ejemplo anterior se utilizo la propiedad template de Vue para añadir el HTML. Hay que tener en cuenta que al igual que en React, debe ir siempre incluido todo en un único elemento del DOM.
+
+Como alternativa a lo anterior, se puede utilizar el elemento <template> de HTML5 y referenciarlo dentro de la instancia de Vue de la siguiente forma:
+
+```html
+<div id="app"></div>
+  
+<template id="ejemplo">
+    <div>
+      <div v-if="mostrar">
+        {{ mensaje }}
+        <img :src="imagen" />
+      </div>
+      <button @click="toggleMostrar">Mostrar/Ocultar</button>
+    </div>
+</template>
+```
+
+```javascript
+var app = new Vue({
+  el: '#app',
+  template: '#ejemplo',
+  data: {
+    mostrar: true,
+    mensaje: "Hola Vue!",
+    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
+  },
+  methods: {
+    toggleMostrar: function () {
+      this.mostrar = !this.mostrar
+    }
+  }
+}
+```
+
+## Recorrer listados de datos
+
+Una de las cosas que más se utilizan en proyectos es recorrer un listado de items para mostrarlos en la pantalla. En Vue es muy sencillo con la directiva `v-for` y se hace de una forma muy similar a cómo se hace en Angular.
+
+Por ejemplo, se tiene un dato en el modelo, que es un array de objetos llamado `cursos`:
+
+```javascript
+const app = new Vue({
+  el: '#app',
+  data: {
+    cursos: [
+      { name: "Fundamentos de React", url: 'http://cursos.carlosazaustre.es/p/react-js' },
+      { name: "Redux con React", url: 'http://cursos.carlosazaustre.es/p/curso-profesional-de-redux-y-react' },
+      { name: "React Native", url: 'http://cursos.carlosazaustre.es/p/react-native' },
+    ]
+  }
+})
+```
+
+Para mostrar la información en la vista HTML, con una lista por ejemplo y que cada item `<li>` sea un enlace hacia el curso, se debería hacer lo siguiente. (Hay que tener en cuenta que el `bind` de datos se realiza utilizando la sintaxis abreviada de `:` en lugar de `v-bind` en las directivas `key` y `href`):
+
+```html
+<div id="app">
+    <ul>
+      <li v-for="(curso, index) in cursos" :key="index">
+        <a :href="curso.url">{{ curso.name }}</a>
+      </li>
+    </ul>
+</div>
+```
