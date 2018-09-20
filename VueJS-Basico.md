@@ -1,247 +1,540 @@
-## Inicialización de Vue
+## Inicialización
 
-Para poder empezar a trabajar con Vue, tenemos que crear una nueva instancia y pasar ciertas propiedades al objeto de configuración, entre ellas el elemento del DOM dónde vamos a renderizar o hacer uso de Vue. En este caso sería el `<div>` con el ID `app`:
-
-```javascript
-var app = new Vue({
-  el: '#app'
-})
-```
-
-Algo tan simple como eso es lo que se necesita para inicializar Vue en un proyecto web.
-
-## Mostrar Datos
-
-Tomando un HTML y colocando lo siguiente bloque `<div>` dentro del `<body>`:
-
-```html
-<div id="app">
-    {{ mensaje }}
-</div>
-```
-
-Estamos indicando que nuestra instancia de Vue va a tener un tipo de dato llamado mensaje y que podemos manipular desde el código.
-
-Para ello simplemente añadimos una nueva propiedad-objeto llamada data donde estarán todos las propiedades y/o modelos de datos que queramos utilizar en la vista
+podemos guardar nuestra instancia de Vue en una variable, definiendo nuestro objeto como el valor de la misma.
 
 ```javascript
-var app = new Vue({
-  el: '#app',
-  data: {
-    mensaje: "Hola Vue!"
-  }
-})
-```
-
-Esto mostrará en el navegador el texto: Hola Vue!
-
-Si los datos se tienen que utilizar dentro de un elemento del DOM como propiedad, no podemos utilizar la sintaxis de las dobles llaves para mostrar el valor. Necesitamos hacer uso de la directiva v-bind para ello.
-
-Por ejemplo una imagen:
-
-```javascript
-var app = new Vue({
-  el: '#app',
-  data: {
-    mensaje: "Hola Vue!",
-    imagen: "https://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
-  }
-})
-```
-
-El dato **imagen** contiene la URL de una imagen jpg. Para poder mostrarla en la vista utilizando un elemento `<img>` se debe pasar al atributo `src` el nombre de la variable, entre comillas, y utilizar la directiva de Vue `v-bind` para enlazar el modelo:
-
-```html
-<div id="app">
-    {{ mensaje }}
-    <img v-bind:src="imagen" />
-</div>
-```
-
-De esta forma se podrá ver la imagen en el navegador.
-
-También se puede usar la forma abreviada que ofrece Vue, y es que cuando se trate de un atributo, podemos prescindir del texto v-bind y utilizar únicamente dos puntos :
-
-```html
-<div id="app">
-    {{ mensaje }}
-    <img :src="imagen" />
-</div>
-```
-
-Existe un gran número de directivas, por ejemplo si queremos mostrar algo o no dependiendo de un dato, podemos utilizar v-if o v-show y v-hide:
-
-```javascript
-var app = new Vue({
-  el: '#app',
-  data: {
-    mostrar: false,
-    mensaje: "Hola Vue!",
-    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
-  }
-})
-```
-
-```html
-<div id="app">
-    <div v-if="mostrar">
-      {{ mensaje }}
-      <img :src="imagen" />
-    </div>
-</div>
-```
-
-## Eventos y Métodos
-
-El objetivo de desarrollar una SPA (Single Page Application) es que haya cambios de forma dinámica en el proyecto. Esto se puede lograr utilizando métodos que realizan cambios y eventos que disparen estos métodos.
-
-Los métodos se indican al igual que los datos en un objeto-propiedad llamado methods.
-
-En el siguiente ejemplo, se intenta añadir un elemento <button> que escuche un evento de click y dispare un metodo `toggleMostrar` que lo único que hará es cambiar el valor del dato `mostrar` al contrario para mostrar los elementos anteriores o no.
-
-```html
-<div id="app">
-    <div v-if="mostrar">
-      {{ mensaje }}
-      <img :src="imagen" />
-    </div>
-    <button v-on:click="toggleMostrar">Mostrar/Ocultar</button>
-</div>
-```
-
-El evento se añade con la directiva `v-on:click` para el caso de responder ante un click del botón. Hay multitud de eventos: `hover`, `submit`, `change`, etc...
-
-También podemos utilizar la forma abreviada que propone Vue que es `@click`, es decir se sustituye `v-on` por un `@`:
-
-```html
-<div id="app">
-    <div v-if="mostrar">
-      {{ mensaje }}
-      <img :src="imagen" />
-    </div>
-    <button @click="toggleMostrar">Mostrar/Ocultar</button>
-</div>
-```
-
-Ahora el código JavaScript sería el siguiente:
-
-```javascript
-var app = new Vue({
-  el: '#app',
-  data: {
-    mostrar: true,
-    mensaje: "Hola Vue!",
-    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
-  },
-  methods: {
-    toggleMostrar: function () {
-      this.mostrar = !this.mostrar
+var vm = new Vue({
+    el: '#app',
+    data: {
+        name: ''
     }
-  }
-})
+});
 ```
+En este caso lo guardamos dentro de una variable llamada vm porque Vue implementa el patrón View Model. Es por esta razón que también nos referimos a nuestra instancia de Vue como objeto VM.
 
-Darse cuenta que para hacer uso del dato `mostrar` dentro de los métodos, hay que utilizar el objeto `this` si no no podríamos referenciarlo y utilizarlo.
+Al almacenar nuestra instancia de Vue en una variable, no solo podemos referirnos a esta desde la consola del navegador (de forma similar a como lo haríamos con $vm0), sino que también podemos hacerlo desde cualquier parte de nuestro código JavaScript.
 
-Ahora, cada vez que hagamos click en el botón, en el navegador se mostrará u ocultará la información.
+Es importante declarar la propiedad data e inicializar nuestros datos, así sea con un valor vacío, dentro de nuestra instancia de Vue. No hacer esto generará un error que hará imposible ejecutar nuestro código.
 
-## Templates
-
-También se puede trabajar con templates, es decir, tener el código HTML en la instancia de Vue. No es la mejor práctica, pero para algo puntual puede ser muy útil. Así, por ejemplo, se trabajaba con Angular v1 en sus inicios.
-
-Es posible reducir el código anterior al siguiente HTML y JavaScript
-
-```html
-<div id="app"></div>
-```
+A partir de Vue.js 2 no podemos enlazar directamente nuestro objeto VM a un elemento, por ejemplo, <body>.
 
 ```javascript
-var app = new Vue({
-  el: '#app',
-  template: `
-    <div>
-      <div v-if="mostrar">
-        {{ mensaje }}
-        <img :src="imagen" />
-      </div>
-      <button @click="toggleMostrar">Mostrar/Ocultar</button>
-    </div>
-  `,
-  data: {
-    mostrar: true,
-    mensaje: "Hola Vue!",
-    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
-  },
-  methods: {
-    toggleMostrar: function () {
-      this.mostrar = !this.mostrar
-    }
-  }
-})
+var vm = new Vue({
+    el: 'body', // Esto NO es posible
+    ...
+});
 ```
 
-En el ejemplo anterior se utilizo la propiedad template de Vue para añadir el HTML. Hay que tener en cuenta que al igual que en React, debe ir siempre incluido todo en un único elemento del DOM.
+Por otro lado, si tenemos dos o más elementos que implementen la misma clase y enlazamos nuestro objeto VM a esta clase, solo el primer elemento que coincida con el selector será enlazado.
 
-Como alternativa a lo anterior, se puede utilizar el elemento <template> de HTML5 y referenciarlo dentro de la instancia de Vue de la siguiente forma:
+Por esta razón, es preferible usar un id para la propiedad el, debido a que es importante que el elemento usado en esta propiedad sea único:
+
+```javascript
+var vm = new Vue({
+    el: '#app', // Esto sí es posible
+    ...
+});
+```
+
+## Interpolaciones y Directivas
+
+La forma más básica de enlazar datos en Vue.js es con el uso de interpolaciones de texto, usando la sintaxis de llaves. Internamente Vue lee y compila las plantillas haciendo uso de funciones render de algo llamado DOM virtual, esto permite a Vue enlazar de forma declarativa el DOM con los datos en la instancia de Vue, realizando el menor número posible de manipulaciones en el DOM cuando el estado de nuestra aplicación cambia.
+
+La sintaxis para las interpolaciones es dobles llaves {{ propiedad }}
+
+Vue nos permite usar expresiones de JavaScript dentro del código de las interpolaciones. Por ejemplo, podemos imprimir el valor de name en mayúscula de la siguiente forma:
 
 ```html
-<div id="app"></div>
-  
-<template id="ejemplo">
-    <div>
-      <div v-if="mostrar">
-        {{ mensaje }}
-        <img :src="imagen" />
-      </div>
-      <button @click="toggleMostrar">Mostrar/Ocultar</button>
+<h1>Bienvenido, {{ name.ToUpperCase() }}</h1>
+```
+
+También podemos hacer uso de otras expresiones de JavaScript:
+
+```html
+<!-- Podemos concatenar -->
+<h1>Bienvenido, {{ name + '!!!' }}</h1>
+
+<!-- Realizar operaciones matemáticas -->
+<p>{{ 2 + 7 }}</p>
+```
+
+Sin embargo, estamos limitados en el uso de estas expresiones, por ejemplo, debemos colocar solo una expresión por línea y no podemos realizar declaraciones de variables o colocar instrucciones de control de flujo.
+
+A pesar de que no podemos realizar instrucciones de control de flujo en nuestras interpolaciones, si podemos hacer uso del operador ternario:
+
+```html
+{{ team ? 'Bienvenidos' : 'Bienvenido' }}
+```
+
+Con el uso de la directiva v-once podemos hacer que nuestros elementos se muestren una sola vez y no actúen de forma reactiva, esto es, que permanezcan de forma estática durante el resto de la ejecución de la página.
+
+La directiva v-text nos permite mostrar contenido dentro de un elemento.
+
+```html
+<h1 v-text="name"></h1>
+```
+
+Vue.js escapa de forma automática los caracteres HTML que imprimamos dentro de interpolaciones o directivas v-text, esto nos ayuda a prevenirnos contra ataques XSS (Cross-site scripting). Sin embargo, puedes evitar este comportamiento e imprimir HTML con el uso de la directiva v-html.
+
+## Mostrar u Ocultar Elementos
+
+$data es una variable especial de Vue.js y con ella podemos examinar nuestra propiedad data de nuestro objeto VM.
+
+En nuestro ejemplo indicamos a Vue que queremos que el valor de nuestro radio sea un boleano y no una cadena de texto haciendo uso de la directiva v-bind.
+
+```html
+<input type="radio" v-model="vue.exp" v-bind:value="true"> <!-- true será almacenado como un boleano. -->
+```
+
+Recordemos que también podemos usar la sintaxis corta para la directiva v-bind.
+
+```html
+<!-- Esto funcionará igual que si usaramos v-bind:value="true" -->
+<input type="radio" v-model="vue.exp" :value="true">
+```
+
+<template> nos permite agrupar una serie de elementos para luego ser mostrados de forma condicional sin necesidad de añadir una capa o div extra a nuestra página.
+
+```html
+<template v-if="vue.exp">
+    <div class="form-group">
+        ...
+    </div>
+    <div class="form-group">
+        ...
+    </div>
+    <div class="form-group">
+        ...
     </div>
 </template>
 ```
 
+En Vue.js también podemos hacer uso de la directiva v-else-if.
+
+```html
+<div v-if="vue.years < 2">
+    ...
+</div>
+<div v-else-if="vue.years >= 2">
+    ...
+</div>
+```
+
+Alterar el DOM es un proceso pesado, por lo tanto Vue.js trata de optimizar este proceso realizando la menor cantidad de cambios en el DOM. Sin embargo, si queremos alterar este comportamiento por defecto, debemos especificarlo con el uso de la propiedad key en los elementos que no queremos que Vue reutilice.
+
+La directiva v-show también nos permite mostrar y ocultar elementos en nuestra página, de forma similar a v-if y v-else. La diferencia es que v-if no solamente oculta los elementos del DOM si no que los elimina por completo.
+
+Es importante destacar que la directiva v-show no funciona con la etiqueta template.
+
+```html
+<!-- Esto no funcionará -->
+<template v-show="vue.exp">
+    <div class="form-group">
+    ...
+    </div>
+    ...
+```
+
+Por tanto, si queremos agrupar una serie de elementos y hacer uso de v-show debemos usar otra etiqueta, por ejemplo <div>.
+
+Un aspecto importante al decidir si usar v-if o v-show es que la directiva v-show es mucho más rápida ya que no elimina por completo los elementos del DOM al ocultarlos. Sin embargo, si queremos hacer uso de la directiva v-else debemos utilizar v-if ya que v-else tampoco funciona con v-show.
+
+```html
+<!-- Esto no funcionará -->
+<div v-show="vue.years < 2">
+    ...
+</div>
+<div v-else>
+    ...
+</div>
+```
+
+## Listado de Elementos
+
+Podemos iterar sobre arrays de datos en nuestro objeto VM y mostrar sus valores en nuestro HTML usando la directiva v-for:
+
 ```javascript
-var app = new Vue({
-  el: '#app',
-  template: '#ejemplo',
-  data: {
-    mostrar: true,
-    mensaje: "Hola Vue!",
-    imagen: "http://laravelacademy.org/wp-content/uploads/2016/08/00-featured-vuejs-logo-simple-256x128.jpg"
-  },
-  methods: {
-    toggleMostrar: function () {
-      this.mostrar = !this.mostrar
-    }
-  }
+// Nuestro array dentro de el objeto VM
+...
+data: {
+    tasks: [
+        'Aprender Vue.js',
+        'Inscribirse en Styde',
+        'Seguir a @Stydenet en Twitter'
+    ]
 }
 ```
 
-## Recorrer listados de datos
-
-Una de las cosas que más se utilizan en proyectos es recorrer un listado de items para mostrarlos en la pantalla. En Vue es muy sencillo con la directiva `v-for` y se hace de una forma muy similar a cómo se hace en Angular.
-
-Por ejemplo, se tiene un dato en el modelo, que es un array de objetos llamado `cursos`:
-
-```javascript
-const app = new Vue({
-  el: '#app',
-  data: {
-    cursos: [
-      { name: "Fundamentos de React", url: 'http://cursos.carlosazaustre.es/p/react-js' },
-      { name: "Redux con React", url: 'http://cursos.carlosazaustre.es/p/curso-profesional-de-redux-y-react' },
-      { name: "React Native", url: 'http://cursos.carlosazaustre.es/p/react-native' },
-    ]
-  }
-})
-```
-
-Para mostrar la información en la vista HTML, con una lista por ejemplo y que cada item `<li>` sea un enlace hacia el curso, se debería hacer lo siguiente. (Hay que tener en cuenta que el `bind` de datos se realiza utilizando la sintaxis abreviada de `:` en lugar de `v-bind` en las directivas `key` y `href`):
+Usamos la directiva v-for especificando un alias (en nuestro caso task), la palabra clave in y nuestro array (tasks). Luego dentro de una etiqueta (en nuestro ejemplo <li>) podemos mostrar los valores de nuestro array.
 
 ```html
-<div id="app">
-    <ul>
-      <li v-for="(curso, index) in cursos" :key="index">
-        <a :href="curso.url">{{ curso.name }}</a>
-      </li>
-    </ul>
-</div>
+<ul>
+    <li v-for="task in tasks">{{ task }}</li>
+</ul>
 ```
+
+Vue también nos permite usar of al iterar sobre un array, esto dará el mismo resultado que usar in.
+
+```html
+<li v-for="task of tasks">{{ task }}</li>
+```
+
+En caso de que queramos obtener los indices de nuestra iteración, lo podemos hacer pasando el indice como argumento a v-for (en este caso index):
+
+```html
+<li v-for="(task, index) of tasks">
+    {{ index }}: {{ task }}
+</li>
+```
+
+No estamos obligados a usar ningún alias en concreto, dentro de v-for podemos asignar los alias que nosotros queramos:
+
+```html
+<li v-for="(tarea, indice) of tasks">
+    {{ indice }}: {{ tarea }}
+</li>
+```
+
+Al realizar una iteración podemos mostrar multiples elementos HTML usando la directiva v-for en conjunto con la etiqueta <template>.
+
+```html
+<template v-for="(tarea, indice) in tasks">
+    <p>{{ indice + 1}}: {{ tarea }}</p>
+    <hr>
+</template>
+```
+
+Vue.js también nos permtie iterar sobre un array de objetos:
+
+```javascript
+// Nuestro array de objetos
+...
+data: {
+    tasks: [
+        {
+            title: 'Aprender Vue.js',
+            pending: false
+        },
+        { 
+            title: 'Inscribirse en Styde',
+            pending: true
+        },
+        ...
+    ]
+}
+```
+
+Luego en nuestro HTML, haciendo uso de v-for, podemos acceder a las propiedades de nuestro objeto:
+
+
+```html
+<li v-for="(task, indice) of tasks">
+    <del v-if="!task.pending">{{ task.title }}</del>
+    <template v-else>{{ task.title }}</template>
+</li>
+```
+
+Podemos hacer uso de las directivas v-for y v-if en conjunto.
+
+```html
+<li v-for="(task, indice) of tasks" v-if="task.pending">
+    {{ task.title }}
+</li>
+```
+
+En nuestro ejemplo solo se imprimirán las tareas donde la propiedad pending sea verdadera.
+
+También podemos iterar en base a un listado de números, por ejemplo, si quisieramos imprimir los números del 1 al 10 lo podemos hacer de la siguiente forma:
+
+```html
+<li v-for="i in 10">
+    {{ i }}
+</li>
+```
+
+Vue.js también nos permite iterar sobre las propiedades de un objeto:
+
+```javascript
+...
+data: {
+    user: {
+        firstName: 'Lucas',
+        lastName: 'Abella',
+        username: 'Silence',
+        website: 'styde.net',
+        description: 'vue.js teacher'
+    }
+}
+```
+
+Luego con el uso de v-for podemos mostrar las propiedades de nuestro objeto:
+
+```html
+<li v-for="value in user">{{ value }}</li>
+```
+
+También podemos imprimir el nombre de las propiedades de nuestro objeto, de forma similiar a como imprimimos los indices:
+
+```html
+<li v-for="(value, key) in user">{{ key }}: {{ value }}</li>
+```
+
+Si quisieramos obtener el indice, lo podemos lograr pasando un tercer argumento a v-for.
+
+```html
+<li v-for="(value, key, index) in user">{{ index }}: {{ key }}: {{ value }}</li>
+```
+
+## Manejo de Eventos
+
+Asociamos nuestros elementos HTML a un evento con el uso de la directiva v-on seguida de dos puntos y el evento que esperamos, además del método a ejecutar. En nuestro ejemplo es el evento click el que esperamos que suceda y createTask el nombre del método:
+
+```html
+<button class="btn btn-primary" v-on:click="createTask">Crear tarea</button>
+```
+
+El método createTask debemos declararlo en nuestra instancia de Vue, especificamente dentro del objeto methods.
+
+```javascript
+...
+methods: {
+    createTask: function () {
+        //...
+    }
+}
+```
+
+Dentro de methods, el objeto que almacena nuestros métodos, creamos la propiedad createTask y le asignamos una función. Esta función contiene la lógica para agregar una nueva tarea:
+
+```javascript
+...
+createTask: function () {
+    this.tasks.push({
+        title: this.new_task, 
+        pending: true
+    });
+}
+```
+
+```html
+<!-- El evento click solo podrá ser activado una sola vez -->
+<button class="btn btn-primary" v-on:click.once="createTask">Crear tarea</button>
+```
+
+También, podemos asociar eventos a campos de texto, por ejemplo, si quisiéramos añadir una nueva tarea al presionar Enter.
+
+```html
+<input type="text"
+       v-model="task"
+       class="form-control"
+       v-on:keyup.13="createTask">
+```
+
+Vue.js nos provee de diferentes alias para las teclas más usadas, entre ellas .enter para Enter, .tab para Tab, .esc para escape, entre otras, puedes ver una lista completa en la documentación. Podemos cambiar nuestro código para hacer uso del modificador .enter en lugar de .13:
+
+```html
+<input type="text"
+       ...
+       v-on:keyup.enter="createTask">
+```
+
+También podemos asignar modificadores personalizados mediante el objeto config.keyCodes. Por ejemplo, si en nuestro código queremos hacer uso de .f1, podemos asignar esta tecla, o cualquier otra, de la siguiente forma:
+
+```javascript
+// Habilitamos un modificador personalizado para la tecla f1
+Vue.config.keyCodes.f1 = 112
+```
+
+Podemos usar modificadores para activar un evento solo cuando una determinada tecla ha sido presionada, por ejemplo Alt + c o Ctrl + Click. Podemos usar: .ctrl, .alt, .shift y .meta.
+
+```html
+<!-- Alt + C -->
+<input type="text"
+       ...
+       @keyup.alt.67="createTask">
+
+<!-- Ctrl + Click -->
+<button class="btn btn-primary" @click.ctrl="createTask">Crear tarea</button>
+```
+
+Es importante pasar el modificador, ya sea .enter u otro, para especificarle a Vue que queremos que el evento se ejecute al presionar y soltar determinada tecla. De no asignar un modificador y dejar solo v-on:keyup nuestro evento se ejecutara cada vez que cualquier tecla sea presionada.
+
+También podemos asociar un evento a un formulario. En nuestro ejemplo el método createTask será ejecutado cuando el usuario envíe el formulario:
+
+```html
+<form v-on:submit="createTask">
+    ...
+</form>
+```
+
+Al igual que la directiva v-bind, v-on también posee un alias. En lugar de usar v-on podemos usar una arroba @ seguido del evento que esperamos:
+
+```html
+<form @submit="createTask">
+    ...
+</form>
+```
+
+Al usar la directiva v-on con submit debemos evitar que el formulario trate de enviar una petición y recargue nuestra página. Para ello, en nuestro método createTask, debemos prevenir el comportamiento por defecto del formulario, recibiendo nuestro evento como argumento y luego ejecutando el metodo preventDefault() de este.
+
+```javascript
+...
+createTask: function(event) {
+    event.preventDefault(); // Evitamos el comportamiento por defecto del formulario
+    ...
+}
+```
+
+Vue.js nos da una forma más corta de evitar este comportamiento, utilizando el modificador .prevent en nuestra directiva submit. Esto hará que no sea necesario llamar a event.preventDefault() desde nuestro método createTask.
+
+```html
+<form @submit.prevent="createTask">
+    ...
+</form>
+```
+
+Cuando llamamos a un método podemos especificar o no argumentos. Estos argumentos luego pueden ser usados en nuestro método:
+
+```html
+<!-- Pasamos argumentos a createTask -->
+<button class="btn btn-primary" @click="createTask(true)">
+    Crear tarea pendiente
+</button>
+
+// Recibimos nuestro argumento y definimos el estado de la tarea dependiendo del valor de este
+createTask: function (pending) {
+    this.tasks.push({
+        title: this.new_task, 
+        pending: pending
+    });
+    ...
+}
+```
+
+Para prevenir el comportamiento por defecto en @click podemos usar el modificador .prevent. Pero si quieres hacer esto directamente en el método createTask debemos pasar nuestro evento como argumento usando la variable especial $event, debido a que ya estamos especificando un primer argumento.
+
+```html
+...
+<button class="btn btn-primary" @click="createTask(true, $event)">
+    Crear tarea pendiente
+</button>
+```
+
+```javascript
+// Recibimos el evento como segundo argumento
+createTask: function (pending, event) {
+    event.preventDefault();
+    ...
+}
+```
+
+## Uso de Filtros en Interpolaciones de Texto
+
+Los filtros pueden ser usados dentro de las interpolaciones, separando nuestra expresión con el carácter pipe y luego el filtro que queremos usar:
+
+```html
+Bienvenido {{ name | upper }}
+```
+
+Los filtros no son más que funciones de JavaScript que definimos dentro de nuestro objeto VM:
+
+```javascript
+var vm = new Vue({
+    //...
+    filters: {
+        upper: function (value) {
+            return value.toUpperCase();
+        }
+    }
+});
+```
+
+Es posible utilizar varios filtros a la vez. Por ejemplo, agregamos otro para concatener una cadena de texto a una expresión:
+
+```javascript
+filters: { 
+    //... 
+    title: function (value) { 
+        return 'Mr. ' + value; 
+    } 
+}
+```
+
+Luego lo usamos junto con el filtro upper dentro de la interpolación:
+
+```html
+Bienvenido {{ name | upper | title }}
+```
+
+Hay que tener en cuenta el orden de los filtros y colocarlos dependiendo del resultado que busquemos. En nuestro ejemplo anterior primero se convierte nuestra cadena de texto a mayúscula y luego se concatena la cadena Mr. Podemos cambiar el orden de los filtros para alterar esto:
+
+```html
+Bienvenido {{ name | title | upper }}
+```
+
+Al ser funciones o métodos los filtros también aceptan argumentos. Por ejemplo podemos pasar Mr. como argumento al método title:
+
+```html
+Bienvenido {{ name | title('Mr') | upper }}
+```
+
+Luego podemos recibir este argumento y concatenarlo, teniendo de esta forma un filtro dinámico:
+
+```javascript
+filters: {
+    //...
+    title: function (value, title) {
+        return title + '. ' + value;
+    }
+}
+```
+
+Podemos definir los filtros de forma global o de forma local. Si queremos definir un filtro de forma global lo hacemos con el uso de Vue.filter(), pasando como primer argumento el nombre de nuestro filtro y luego la función anónima con su lógica:
+
+```javascript
+Vue.filter('title', function (value, title) {
+     return title + '. ' + value;
+});
+```
+
+Al definir un filtro de forma global este puede ser usado dentro de cualquier instancia de Vue que definamos.
+
+Es importante tener en cuenta que Vue.js no viene con ningún filtro por defecto, estos deben ser definidos por nosotros mismos. Esto es debido a que JavaScript ya posee demasiadas librerías que nos permiten formatear cadenas de texto o números, como por ejemplo, Numeral.js.
+
+Podemos incluir Numeral.js directamente en nuestra página haciendo uso del CDN:
+
+
+```html
+<script src="//cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.4/numeral.min.js"></script>
+```
+
+Luego podemos definir un filtro y dentro de este hacer uso de Numeral.js.
+
+```javascript
+Vue.filter('money', function (value) {
+    return numeral(value).format('0,0');
+});
+```
+
+Este filtro estará disponible para ser usado en nuestras interpolaciones:
+
+```html
+{{ 9.99 | money }}
+```
+
+Filtros con v-bind
+A partir de Vue 2.1.0, es posible usar filtros con v-bind:
+
+```html
+<!-- en interpolacion -->
+{{ name | upper }}
+
+<!-- con v-bind -->
+<img v-bind:title="name | upper">
+
+<!-- o con la sintaxis corta: -->
+
+<img :title="name | upper">
+```
+
+Sin embargo el uso de filtros en Vue 2 es más limitado que los métodos o computed properties, puesto que ahora sólo funcionan en interpolaciones y con la directiva v-bind.
