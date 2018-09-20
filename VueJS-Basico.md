@@ -195,7 +195,7 @@ No estamos obligados a usar ningún alias en concreto, dentro de v-for podemos a
 </li>
 ```
 
-Al realizar una iteración podemos mostrar multiples elementos HTML usando la directiva v-for en conjunto con la etiqueta <template>.
+Al realizar una iteración podemos mostrar multiples elementos HTML usando la directiva v-for en conjunto con la etiqueta `<template>`.
 
 ```html
 <template v-for="(tarea, indice) in tasks">
