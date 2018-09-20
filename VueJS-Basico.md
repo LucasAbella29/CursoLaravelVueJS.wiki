@@ -12,7 +12,7 @@ Algo tan simple como eso es lo que se necesita para inicializar Vue en un proyec
 
 ## Mostrar Datos
 
-Tomando el HTML anterior y colocando lo siguiente dentro del bloque `<div>`:
+Tomando un HTML y colocando lo siguiente bloque `<div>` dentro del `<body>`:
 
 ```html
 <div id="app">
