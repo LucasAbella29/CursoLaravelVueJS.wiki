@@ -1,6 +1,6 @@
 ## Inicialización
 
-podemos guardar nuestra instancia de Vue en una variable, definiendo nuestro objeto como el valor de la misma.
+Podemos guardar nuestra instancia de Vue en una variable, definiendo nuestro objeto como el valor de la misma.
 
 ```javascript
 var vm = new Vue({
@@ -40,7 +40,7 @@ var vm = new Vue({
 
 La forma más básica de enlazar datos en Vue.js es con el uso de interpolaciones de texto, usando la sintaxis de llaves. Internamente Vue lee y compila las plantillas haciendo uso de funciones render de algo llamado DOM virtual, esto permite a Vue enlazar de forma declarativa el DOM con los datos en la instancia de Vue, realizando el menor número posible de manipulaciones en el DOM cuando el estado de nuestra aplicación cambia.
 
-La sintaxis para las interpolaciones es dobles llaves {{ propiedad }}
+La sintaxis para las interpolaciones es dobles llaves `{{ propiedad }}`
 
 Vue nos permite usar expresiones de JavaScript dentro del código de las interpolaciones. Por ejemplo, podemos imprimir el valor de name en mayúscula de la siguiente forma:
 
