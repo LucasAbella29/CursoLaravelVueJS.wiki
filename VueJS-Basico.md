@@ -123,7 +123,7 @@ Recordemos que también podemos usar la sintaxis corta para la directiva `v-bind
 </template>
 ```
 
-En Vue.js también podemos hacer uso de la directiva v-else-if.
+En Vue.js también podemos hacer uso de la directiva `v-else-if`.
 
 ```html
 <div v-if="vue.years < 2">
