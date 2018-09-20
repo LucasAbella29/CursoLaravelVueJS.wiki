@@ -135,7 +135,7 @@ Es importante destacar que la directiva v-show no funciona con la etiqueta templ
     ...
 ```
 
-Por tanto, si queremos agrupar una serie de elementos y hacer uso de v-show debemos usar otra etiqueta, por ejemplo <div>.
+Por tanto, si queremos agrupar una serie de elementos y hacer uso de v-show debemos usar otra etiqueta, por ejemplo `<div>`.
 
 Un aspecto importante al decidir si usar v-if o v-show es que la directiva v-show es mucho más rápida ya que no elimina por completo los elementos del DOM al ocultarlos. Sin embargo, si queremos hacer uso de la directiva v-else debemos utilizar v-if ya que v-else tampoco funciona con v-show.
 
@@ -165,7 +165,7 @@ data: {
 }
 ```
 
-Usamos la directiva v-for especificando un alias (en nuestro caso task), la palabra clave in y nuestro array (tasks). Luego dentro de una etiqueta (en nuestro ejemplo <li>) podemos mostrar los valores de nuestro array.
+Usamos la directiva v-for especificando un alias (en nuestro caso task), la palabra clave in y nuestro array (tasks). Luego dentro de una etiqueta (en nuestro ejemplo `<li>`) podemos mostrar los valores de nuestro array.
 
 ```html
 <ul>
