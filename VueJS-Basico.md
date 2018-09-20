@@ -1,5 +1,19 @@
 ## Inicialización
 
+En primer lugar, se debe comenzar añadiendo VueJS al html para que pueda ser utilizado.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EIP 2018 - VueJS</title>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+</body>
+</html>
+```
+
 Podemos guardar nuestra instancia de Vue en una variable, definiendo nuestro objeto como el valor de la misma.
 
 ```javascript
@@ -12,11 +26,11 @@ var vm = new Vue({
 ```
 En este caso lo guardamos dentro de una variable llamada vm porque Vue implementa el patrón View Model. Es por esta razón que también nos referimos a nuestra instancia de Vue como objeto VM.
 
-Al almacenar nuestra instancia de Vue en una variable, no solo podemos referirnos a esta desde la consola del navegador (de forma similar a como lo haríamos con $vm0), sino que también podemos hacerlo desde cualquier parte de nuestro código JavaScript.
+Al almacenar nuestra instancia de Vue en una variable, no solo podemos referirnos a esta desde la consola del navegador (de forma similar a como lo haríamos con `$vm0`), sino que también podemos hacerlo desde cualquier parte de nuestro código JavaScript.
 
 Es importante declarar la propiedad data e inicializar nuestros datos, así sea con un valor vacío, dentro de nuestra instancia de Vue. No hacer esto generará un error que hará imposible ejecutar nuestro código.
 
-A partir de Vue.js 2 no podemos enlazar directamente nuestro objeto VM a un elemento, por ejemplo, <body>.
+A partir de Vue.js 2 no podemos enlazar directamente nuestro objeto VM a un elemento, por ejemplo, `<body>`.
 
 ```javascript
 var vm = new Vue({
@@ -68,32 +82,32 @@ A pesar de que no podemos realizar instrucciones de control de flujo en nuestras
 
 Con el uso de la directiva v-once podemos hacer que nuestros elementos se muestren una sola vez y no actúen de forma reactiva, esto es, que permanezcan de forma estática durante el resto de la ejecución de la página.
 
-La directiva v-text nos permite mostrar contenido dentro de un elemento.
+La directiva `v-text` nos permite mostrar contenido dentro de un elemento.
 
 ```html
 <h1 v-text="name"></h1>
 ```
 
-Vue.js escapa de forma automática los caracteres HTML que imprimamos dentro de interpolaciones o directivas v-text, esto nos ayuda a prevenirnos contra ataques XSS (Cross-site scripting). Sin embargo, puedes evitar este comportamiento e imprimir HTML con el uso de la directiva v-html.
+Vue.js escapa de forma automática los caracteres HTML que imprimamos dentro de interpolaciones o directivas `v-text`, esto nos ayuda a prevenirnos contra ataques XSS (Cross-site scripting). Sin embargo, puedes evitar este comportamiento e imprimir HTML con el uso de la directiva `v-html`.
 
 ## Mostrar u Ocultar Elementos
 
-$data es una variable especial de Vue.js y con ella podemos examinar nuestra propiedad data de nuestro objeto VM.
+`$data` es una variable especial de Vue.js y con ella podemos examinar nuestra propiedad data de nuestro objeto VM.
 
-En nuestro ejemplo indicamos a Vue que queremos que el valor de nuestro radio sea un boleano y no una cadena de texto haciendo uso de la directiva v-bind.
+En nuestro ejemplo indicamos a Vue que queremos que el valor de nuestro radio sea un boleano y no una cadena de texto haciendo uso de la directiva `v-bind`.
 
 ```html
 <input type="radio" v-model="vue.exp" v-bind:value="true"> <!-- true será almacenado como un boleano. -->
 ```
 
-Recordemos que también podemos usar la sintaxis corta para la directiva v-bind.
+Recordemos que también podemos usar la sintaxis corta para la directiva `v-bind`.
 
 ```html
 <!-- Esto funcionará igual que si usaramos v-bind:value="true" -->
 <input type="radio" v-model="vue.exp" :value="true">
 ```
 
-<template> nos permite agrupar una serie de elementos para luego ser mostrados de forma condicional sin necesidad de añadir una capa o div extra a nuestra página.
+`<template>` nos permite agrupar una serie de elementos para luego ser mostrados de forma condicional sin necesidad de añadir una capa o div extra a nuestra página.
 
 ```html
 <template v-if="vue.exp">
@@ -122,9 +136,9 @@ En Vue.js también podemos hacer uso de la directiva v-else-if.
 
 Alterar el DOM es un proceso pesado, por lo tanto Vue.js trata de optimizar este proceso realizando la menor cantidad de cambios en el DOM. Sin embargo, si queremos alterar este comportamiento por defecto, debemos especificarlo con el uso de la propiedad key en los elementos que no queremos que Vue reutilice.
 
-La directiva v-show también nos permite mostrar y ocultar elementos en nuestra página, de forma similar a v-if y v-else. La diferencia es que v-if no solamente oculta los elementos del DOM si no que los elimina por completo.
+La directiva `v-show` también nos permite mostrar y ocultar elementos en nuestra página, de forma similar a `v-if` y `v-else`. La diferencia es que `v-if` no solamente oculta los elementos del DOM si no que los elimina por completo.
 
-Es importante destacar que la directiva v-show no funciona con la etiqueta template.
+Es importante destacar que la directiva `v-show` no funciona con la etiqueta template.
 
 ```html
 <!-- Esto no funcionará -->
@@ -135,9 +149,9 @@ Es importante destacar que la directiva v-show no funciona con la etiqueta templ
     ...
 ```
 
-Por tanto, si queremos agrupar una serie de elementos y hacer uso de v-show debemos usar otra etiqueta, por ejemplo `<div>`.
+Por tanto, si queremos agrupar una serie de elementos y hacer uso de `v-show` debemos usar otra etiqueta, por ejemplo `<div>`.
 
-Un aspecto importante al decidir si usar v-if o v-show es que la directiva v-show es mucho más rápida ya que no elimina por completo los elementos del DOM al ocultarlos. Sin embargo, si queremos hacer uso de la directiva v-else debemos utilizar v-if ya que v-else tampoco funciona con v-show.
+Un aspecto importante al decidir si usar `v-if` o `v-show` es que la directiva `v-show` es mucho más rápida ya que no elimina por completo los elementos del DOM al ocultarlos. Sin embargo, si queremos hacer uso de la directiva `v-else` debemos utilizar `v-if` ya que `v-else` tampoco funciona con `v-show`.
 
 ```html
 <!-- Esto no funcionará -->
@@ -151,7 +165,7 @@ Un aspecto importante al decidir si usar v-if o v-show es que la directiva v-sho
 
 ## Listado de Elementos
 
-Podemos iterar sobre arrays de datos en nuestro objeto VM y mostrar sus valores en nuestro HTML usando la directiva v-for:
+Podemos iterar sobre arrays de datos en nuestro objeto VM y mostrar sus valores en nuestro HTML usando la directiva `v-for`:
 
 ```javascript
 // Nuestro array dentro de el objeto VM
@@ -165,7 +179,7 @@ data: {
 }
 ```
 
-Usamos la directiva v-for especificando un alias (en nuestro caso task), la palabra clave in y nuestro array (tasks). Luego dentro de una etiqueta (en nuestro ejemplo `<li>`) podemos mostrar los valores de nuestro array.
+Usamos la directiva `v-for` especificando un alias (en nuestro caso task), la palabra clave in y nuestro array (tasks). Luego dentro de una etiqueta (en nuestro ejemplo `<li>`) podemos mostrar los valores de nuestro array.
 
 ```html
 <ul>
@@ -179,7 +193,7 @@ Vue también nos permite usar of al iterar sobre un array, esto dará el mismo r
 <li v-for="task of tasks">{{ task }}</li>
 ```
 
-En caso de que queramos obtener los indices de nuestra iteración, lo podemos hacer pasando el indice como argumento a v-for (en este caso index):
+En caso de que queramos obtener los indices de nuestra iteración, lo podemos hacer pasando el indice como argumento a `v-for` (en este caso index):
 
 ```html
 <li v-for="(task, index) of tasks">
@@ -187,7 +201,7 @@ En caso de que queramos obtener los indices de nuestra iteración, lo podemos ha
 </li>
 ```
 
-No estamos obligados a usar ningún alias en concreto, dentro de v-for podemos asignar los alias que nosotros queramos:
+No estamos obligados a usar ningún alias en concreto, dentro de `v-for` podemos asignar los alias que nosotros queramos:
 
 ```html
 <li v-for="(tarea, indice) of tasks">
@@ -195,7 +209,7 @@ No estamos obligados a usar ningún alias en concreto, dentro de v-for podemos a
 </li>
 ```
 
-Al realizar una iteración podemos mostrar multiples elementos HTML usando la directiva v-for en conjunto con la etiqueta `<template>`.
+Al realizar una iteración podemos mostrar multiples elementos HTML usando la directiva `v-for` en conjunto con la etiqueta `<template>`.
 
 ```html
 <template v-for="(tarea, indice) in tasks">
@@ -224,7 +238,7 @@ data: {
 }
 ```
 
-Luego en nuestro HTML, haciendo uso de v-for, podemos acceder a las propiedades de nuestro objeto:
+Luego en nuestro HTML, haciendo uso de `v-for`, podemos acceder a las propiedades de nuestro objeto:
 
 
 ```html
@@ -234,7 +248,7 @@ Luego en nuestro HTML, haciendo uso de v-for, podemos acceder a las propiedades 
 </li>
 ```
 
-Podemos hacer uso de las directivas v-for y v-if en conjunto.
+Podemos hacer uso de las directivas `v-for` y `v-if` en conjunto.
 
 ```html
 <li v-for="(task, indice) of tasks" v-if="task.pending">
@@ -267,7 +281,7 @@ data: {
 }
 ```
 
-Luego con el uso de v-for podemos mostrar las propiedades de nuestro objeto:
+Luego con el uso de `v-for` podemos mostrar las propiedades de nuestro objeto:
 
 ```html
 <li v-for="value in user">{{ value }}</li>
@@ -279,7 +293,7 @@ También podemos imprimir el nombre de las propiedades de nuestro objeto, de for
 <li v-for="(value, key) in user">{{ key }}: {{ value }}</li>
 ```
 
-Si quisieramos obtener el indice, lo podemos lograr pasando un tercer argumento a v-for.
+Si quisieramos obtener el indice, lo podemos lograr pasando un tercer argumento a `v-for`.
 
 ```html
 <li v-for="(value, key, index) in user">{{ index }}: {{ key }}: {{ value }}</li>
@@ -287,7 +301,7 @@ Si quisieramos obtener el indice, lo podemos lograr pasando un tercer argumento 
 
 ## Manejo de Eventos
 
-Asociamos nuestros elementos HTML a un evento con el uso de la directiva v-on seguida de dos puntos y el evento que esperamos, además del método a ejecutar. En nuestro ejemplo es el evento click el que esperamos que suceda y createTask el nombre del método:
+Asociamos nuestros elementos HTML a un evento con el uso de la directiva `v-on` seguida de dos puntos y el evento que esperamos, además del método a ejecutar. En nuestro ejemplo es el evento click el que esperamos que suceda y createTask el nombre del método:
 
 ```html
 <button class="btn btn-primary" v-on:click="createTask">Crear tarea</button>
@@ -357,7 +371,7 @@ Podemos usar modificadores para activar un evento solo cuando una determinada te
 <button class="btn btn-primary" @click.ctrl="createTask">Crear tarea</button>
 ```
 
-Es importante pasar el modificador, ya sea .enter u otro, para especificarle a Vue que queremos que el evento se ejecute al presionar y soltar determinada tecla. De no asignar un modificador y dejar solo v-on:keyup nuestro evento se ejecutara cada vez que cualquier tecla sea presionada.
+Es importante pasar el modificador, ya sea .enter u otro, para especificarle a Vue que queremos que el evento se ejecute al presionar y soltar determinada tecla. De no asignar un modificador y dejar solo `v-on:keyup` nuestro evento se ejecutara cada vez que cualquier tecla sea presionada.
 
 También podemos asociar un evento a un formulario. En nuestro ejemplo el método createTask será ejecutado cuando el usuario envíe el formulario:
 
@@ -367,7 +381,7 @@ También podemos asociar un evento a un formulario. En nuestro ejemplo el métod
 </form>
 ```
 
-Al igual que la directiva v-bind, v-on también posee un alias. En lugar de usar v-on podemos usar una arroba @ seguido del evento que esperamos:
+Al igual que la directiva `v-bind`, v-on también posee un alias. En lugar de usar `v-on` podemos usar una arroba `@` seguido del evento que esperamos:
 
 ```html
 <form @submit="createTask">
@@ -411,7 +425,7 @@ createTask: function (pending) {
 }
 ```
 
-Para prevenir el comportamiento por defecto en @click podemos usar el modificador .prevent. Pero si quieres hacer esto directamente en el método createTask debemos pasar nuestro evento como argumento usando la variable especial $event, debido a que ya estamos especificando un primer argumento.
+Para prevenir el comportamiento por defecto en `@click` podemos usar el modificador .prevent. Pero si quieres hacer esto directamente en el método createTask debemos pasar nuestro evento como argumento usando la variable especial `$event`, debido a que ya estamos especificando un primer argumento.
 
 ```html
 ...
@@ -489,7 +503,7 @@ filters: {
 }
 ```
 
-Podemos definir los filtros de forma global o de forma local. Si queremos definir un filtro de forma global lo hacemos con el uso de Vue.filter(), pasando como primer argumento el nombre de nuestro filtro y luego la función anónima con su lógica:
+Podemos definir los filtros de forma global o de forma local. Si queremos definir un filtro de forma global lo hacemos con el uso de `Vue.filter()`, pasando como primer argumento el nombre de nuestro filtro y luego la función anónima con su lógica:
 
 ```javascript
 Vue.filter('title', function (value, title) {
@@ -522,8 +536,8 @@ Este filtro estará disponible para ser usado en nuestras interpolaciones:
 {{ 9.99 | money }}
 ```
 
-Filtros con v-bind
-A partir de Vue 2.1.0, es posible usar filtros con v-bind:
+Filtros con `v-bind`
+A partir de Vue 2.1.0, es posible usar filtros con `v-bind`:
 
 ```html
 <!-- en interpolacion -->
@@ -537,4 +551,4 @@ A partir de Vue 2.1.0, es posible usar filtros con v-bind:
 <img :title="name | upper">
 ```
 
-Sin embargo el uso de filtros en Vue 2 es más limitado que los métodos o computed properties, puesto que ahora sólo funcionan en interpolaciones y con la directiva v-bind.
+Sin embargo el uso de filtros en Vue 2 es más limitado que los métodos o computed properties, puesto que ahora sólo funcionan en interpolaciones y con la directiva `v-bind`.
