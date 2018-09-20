@@ -59,7 +59,7 @@ La sintaxis para las interpolaciones es dobles llaves `{{ propiedad }}`
 Vue nos permite usar expresiones de JavaScript dentro del código de las interpolaciones. Por ejemplo, podemos imprimir el valor de name en mayúscula de la siguiente forma:
 
 ```html
-<h1>Bienvenido, {{ name.ToUpperCase() }}</h1>
+<h1>Bienvenido, {{ name.toUpperCase() }}</h1>
 ```
 
 También podemos hacer uso de otras expresiones de JavaScript:
