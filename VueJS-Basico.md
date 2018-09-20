@@ -1,4 +1,4 @@
-## Inicialización
+## Inicialización
 
 podemos guardar nuestra instancia de Vue en una variable, definiendo nuestro objeto como el valor de la misma.
 
@@ -36,7 +36,7 @@ var vm = new Vue({
 });
 ```
 
-## Interpolaciones y Directivas
+## Interpolaciones y Directivas
 
 La forma más básica de enlazar datos en Vue.js es con el uso de interpolaciones de texto, usando la sintaxis de llaves. Internamente Vue lee y compila las plantillas haciendo uso de funciones render de algo llamado DOM virtual, esto permite a Vue enlazar de forma declarativa el DOM con los datos en la instancia de Vue, realizando el menor número posible de manipulaciones en el DOM cuando el estado de nuestra aplicación cambia.
 
@@ -76,7 +76,7 @@ La directiva v-text nos permite mostrar contenido dentro de un elemento.
 
 Vue.js escapa de forma automática los caracteres HTML que imprimamos dentro de interpolaciones o directivas v-text, esto nos ayuda a prevenirnos contra ataques XSS (Cross-site scripting). Sin embargo, puedes evitar este comportamiento e imprimir HTML con el uso de la directiva v-html.
 
-## Mostrar u Ocultar Elementos
+## Mostrar u Ocultar Elementos
 
 $data es una variable especial de Vue.js y con ella podemos examinar nuestra propiedad data de nuestro objeto VM.
 
