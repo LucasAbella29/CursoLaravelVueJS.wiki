@@ -387,62 +387,62 @@ Dentro de la carpeta `resources/js/components/` se deberán crear dos archivos c
             </div>
             <div class="panel-body">
                 <div class="table-container">
-		            <table id="mytable" class="table table-bordred table-striped">
-		             <thead>
-		               <th>Nombre</th>
-		               <th>Descripción</th>
-		               <th>Precio</th>
-		               <th>Vegetariana</th>
-		             </thead>
-		             <tbody>
-		              <tr v-for="vianda in viandas" v-if="viandas">
-		                <td>{{vianda.nombre}}</td>
-		                <td>{{vianda.descripcion}}</td>
-		                <td>{{vianda.precio}}</td>
-		                <td>{{vianda.vegetariana == 0 ? 'No' : 'Si'}}</td>
-		               </tr>
-		               <tr v-if="!viandas">
-		                <td colspan="8">No hay registro !!</td>
-		              </tr>
-		            </tbody>
-		          </table>
-		        </div>
-            </div>
-        </div>
-    </div>
+                  <table id="mytable" class="table table-bordred table-striped">
+                     <thead>
+                       <th>Nombre</th>
+                       <th>Descripción</th>
+                       <th>Precio</th>
+                       <th>Vegetariana</th>
+                   </thead>
+                   <tbody>
+                    <tr v-for="vianda in viandas" v-if="viandas">
+                      <td>{{vianda.nombre}}</td>
+                      <td>{{vianda.descripcion}}</td>
+                      <td>{{vianda.precio}}</td>
+                      <td>{{vianda.vegetariana == 0 ? 'No' : 'Si'}}</td>
+                  </tr>
+                  <tr v-if="!viandas">
+                      <td colspan="8">No hay registro !!</td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+</div>
+</div>
 </template>
 
 <script>
-    export default {
+export default {
 
-        data() {
-            return {
-                viandas: [],
-                pageCount: 1,
-                endpoint: 'api/viandas?page='
-            };
+    data() {
+        return {
+            viandas: [],
+            pageCount: 1,
+            endpoint: 'api/viandas?page='
+        };
+    },
+
+    created() {
+        this.fetch();
+    },
+
+    methods: {
+        fetch(page = 1) {
+            axios.get(this.endpoint + page)
+            .then(({data}) => {
+                this.viandas = data.data;
+                this.pageCount = data.meta.last_page;
+            });
         },
 
-        created() {
-            this.fetch();
-        },
-
-        methods: {
-            fetch(page = 1) {
-                axios.get(this.endpoint + page)
-                    .then(({data}) => {
-                        this.viandas = data.data;
-                        this.pageCount = data.meta.last_page;
-                    });
-            },
-
-            removeVianda(id) {
-                this.viandas = _.remove(this.viandas, function (vianda) {
-                    return vianda.id !== id;
-                });
-            }
+        removeVianda(id) {
+            this.viandas = _.remove(this.viandas, function (vianda) {
+                return vianda.id !== id;
+            });
         }
     }
+}
 </script>
 ```
 
@@ -524,3 +524,13 @@ export default {
 </script>
 ```
 
+### Seteo de la App
+
+Dentro del archivo `resources/js/app.js` hay que agregar las siguientes lineas antes de la definicion de la `app`:
+
+```javascript
+Vue.component('viandas', require('./components/Viandas.vue'));
+Vue.component('vianda-form', require('./components/ViandaForm.vue'));
+
+Vue.component('paginate', require('vuejs-paginate'));
+```
