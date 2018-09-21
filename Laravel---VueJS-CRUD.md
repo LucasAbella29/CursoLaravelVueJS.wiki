@@ -534,3 +534,15 @@ Vue.component('vianda-form', require('./components/ViandaForm.vue'));
 
 Vue.component('paginate', require('vuejs-paginate'));
 ```
+
+Para la paginación hay que instalar `vuejs-paginate` con el siguiente comando:
+
+```bash
+npm install vuejs-paginate --save 
+```
+
+Finalmente para desplegar el proyecto luego de cada cambio debe hacerse:
+
+```bash
+npm run dev
+```
