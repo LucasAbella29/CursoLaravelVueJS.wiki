@@ -12,13 +12,13 @@ Esta acción, crea un nuevo repositorio a partir de este que sera propiedad de `
 
 ## Clonado
 
-Una vez realizada la copia, el paso siguiente sera **clonar** el (nuevo) repositorio para poder, posteriormente, crear el proyecto del trabajo final e ir subiendo (push) los cambios realizados. Hay que recordar que antes de realizar esta acción se debe situar la linea de comandos dentro de la carpeta a donde se quiere guardar la carpeta del repositorio.
+Para poder trabajar con el repositorio de manera local, se deberá realizar el `clonado`. Esto consiste en descargarlo para poder realizar modificaciones en sus archivos y carpetas para, posteriormente, modificar la version que se encuentra en el repositorio.
 
 ```bash
 git clone url_del_repositorio
 ```
 
-Nota: Esta acción crea una carpeta con el mismo nombre que el repositorio dentro del directorio actual.
+Al realizar esta acción, se va a crear una carpeta con el nombre del repositorio que contendrá la version local del mismo.
 
 ## Trabajo Dentro del Proyecto
 
