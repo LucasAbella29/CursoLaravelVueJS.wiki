@@ -1,10 +1,14 @@
-## Preparación del Repositorio
+## Preparación del Repositorio (Fork)
 
 Para poder realizar la entrega, primero se debe realizar el **Fork** del repositorio presionando el botón provisto por la interfaz de GitHub.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/3/38/GitHub_Fork_Button.png)
 
-Esta acción crea una copia del repositorio a partir del punto actual y, el repositorio nuevo generado, pasara a ser del usuario que realizo la acción.
+Por ejemplo, el usuario `leo-23` quiere realizar el `fork` del repositorio entonces luego de presionar el botón se encuentra con la siguiente pantalla:
+
+![](https://i.imgur.com/R5kRc1u.png)
+
+Esta acción, crea un nuevo repositorio a partir de este que sera propiedad de `leo-23` y, en el cual, podrá subir sus cambios para el trabajo final.
 
 ## Clonado
 
