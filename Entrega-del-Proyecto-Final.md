@@ -8,7 +8,7 @@ Por ejemplo, el usuario `leo-23` quiere realizar el `fork` del repositorio enton
 
 ![](https://i.imgur.com/R5kRc1u.png)
 
-Esta acción, crea un nuevo repositorio a partir de este que sera propiedad de `leo-23` y, en el cual, podrá subir sus cambios para el trabajo final.
+Esta acción, crea un nuevo repositorio a partir de este que sera propiedad de `leo-23` y, en el cual, podrá subir sus cambios para el trabajo final. Este nuevo repositorio es visible para el dueño del repositorio original por lo que servirá para poder evaluar el trabajo realizado sin necesidad de solicitar acceso.
 
 ## Clonado
 
